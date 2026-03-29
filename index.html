@@ -97,15 +97,12 @@
         <!-- here data-aos is used for adding aos animation  -->
         <div class="col-10 col-md-6 text-center text-md-start" data-aos="slide-right">
           <h2 class="home-title">
-            Hello! I Am <br /><span class="c-orange">Karthi G</span>
+            Hello! I Am <br /><span class="c-orange">Your Name</span>
           </h2>
           <p class="text-muted home-description">
-            <strong>A skilled UI Developer</strong> with strong problem-solving and programming abilities.
-             Passionate about staying updated with the latest frontend technologies,
-             I excel in creating dynamic and user-friendly web experiences. Collaborative and quality-focused,
-              I thrive in team environments and am eager to contribute creativity and innovative ideas to bring projects to life.
+            <!-- Populated from config.json -->
           </p>
-          <a href="https://drive.google.com/drive/folders/10jF4C6K8mz8Vny5x93wy5SfqKnTDFP-q?usp=sharing"
+          <a href="#"
              class="c-btn h-btn mt-3 py-3 px-5 rounded-pill"
              target="_blank"
              rel="noopener noreferrer"
@@ -128,44 +125,7 @@
       <h2>Skills</h2>
       <p>Here are some of my skills on which I have learnt</p>
       <div class="skill-group">
-        <div class="skill-box">
-          <h2>Frontend</h2>
-          <div class="skill-left">
-            <div class="skill">
-              <img src="images/skills/s9.png" alt="React JavaScript Library Logo">
-              <p>React</p>
-            </div>
-            <div class="skill">
-              <img src="images/skills/s4.png" alt="Python Programming Language Logo">
-              <p>Python</p>
-            </div>
-          </div>
-        </div>
-        <div class="skill-box">
-          <h2>Others</h2>
-          <div class="skill-right">
-            <div class="skill">
-              <img src="images/skills/s6.png" alt="GitHub Version Control Logo">
-              <p>Git Hub</p>
-            </div>
-            <div class="skill">
-              <img src="images/skills/s8.png" alt="SAP Enterprise Software Logo">
-              <p>SAP</p>
-            </div>
-            <div class="skill">
-              <img src="images/skills/s5.png" alt="MySQL Database Logo">
-              <p>My SQL</p>
-            </div>
-            <div class="skill">
-              <img src="images/skills/s10.png" alt="Azure Function App Logo">
-              <p>Funct App</p>
-            </div>
-            <div class="skill">
-              <img src="images/skills/s11.png" alt="Azure Cosmos DB Database Logo">
-              <p>Cosmos DB</p>
-            </div>
-        </div>
-        </div>
+        <!-- Populated from config.json -->
       </div>
     </section>
     <!-- skill section end here -->
@@ -178,136 +138,10 @@
       </div>
 
       <div id="myBtnContainer" class="text-center mt-4">
-        <!-- here we will create custom attribute using data- for filtering -->
-        <button class="filter-item" data-filter="all">All</button>
-        <button class="filter-item" data-filter="game">Game</button>
-        <button class="filter-item" data-filter="webapp">Web App</button>
-        <button class="filter-item" data-filter="website">Website</button>
+        <!-- Populated from config.json -->
       </div>
       <div class="portfolio-body">
-        <div class="row justify-content-evenly px-4">
-<!-- ecommerce-->
-          <div class="post col-md-4 webapp all col-10 mt-3 mt-md-0" data-aos="fade-up">
-            <div class="card">
-              <img src="images/ecommerce.png"
-                   class="card-img-top"
-                   alt="Ecommerce Website Project - Interactive shopping experience built with HTML, CSS, JavaScript"/>
-              <div class="card-body text-center">
-                <h4 class="card-title">Ecommerce Web page</h4>
-                <span class="badge bg-secondary badge-pill">HTML&CSS</span>
-                <span class="badge bg-secondary badge-pill">JavaScript</span>
-                <span class="badge bg-secondary badge-pill mb-2">Web App</span><br />
-                <div>
-                  <div class="popup" id="popup-box1">
-                      <div class="overlay" onclick="togglePopup(1)" aria-label="Close project details"></div>
-                      <div class="content" role="dialog" aria-labelledby="popup-title-1" aria-modal="true">
-                          <button class="close-btn" onclick="togglePopup(1)" aria-label="Close project details">&times;</button>
-                          <h2 id="popup-title-1">Ecommerce web page</h2>
-                          <img src="images/ecommerce.png" alt="Ecommerce website screenshot showing product listings and shopping cart">
-                          <p>This e-commerce website was built using HTML, CSS, and JavaScript to create
-                            an interactive and user-friendly shopping experience.
-                       </p>
-                       <h4>Features:</h4>
-                       <ul>
-                       <li><strong>Responsive Design:</strong> Ensures compatibility across devices (desktop, tablet, and mobile).</li>
-                       <li><strong>Dynamic Content:</strong> JavaScript enables interactive elements like button clicks, popups, or cart management.</li>
-                       <li><strong>Modern Styling: </strong>CSS adds visual appeal through layouts, hover effects, and smooth animations.</li>
-                       </ul>
-                       <div class="button">
-                           <a href="https://karthi-g-520d.github.io/Ecommerce/" class="btn" target="_blank" rel="noopener noreferrer">Live</a>
-                           <a href="https://github.com/karthi-g-520d/Ecommerce" class="btn" target="_blank" rel="noopener noreferrer">Source</a>
-                       </div>
-                   </div>
-               </div>
-
-                  <!-- Trigger Button -->
-                  <button onclick="togglePopup(1)" class="link">More..</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-<!--student form-->
-          <div class="post col-md-4 website all col-10 mt-3 mt-md-0" data-aos="fade-up">
-            <div class="card">
-              <img src="images/studentform.png"
-                   class="card-img-top"
-                   alt="Student Data Form Project - Web form for managing student information"/>
-              <div class="card-body text-center">
-                <h4 class="card-title">Student Form</h4>
-                <span class="badge bg-secondary badge-pill">HTML&CSS</span>
-                <span class="badge bg-secondary badge-pill">JavaScript</span>
-                <span class="badge bg-secondary badge-pill mb-2">Website</span><br />
-                <div>
-                  <div class="popup" id="popup-box2">
-                    <div class="overlay" onclick="togglePopup(2)" aria-label="Close project details"></div>
-                    <div class="content" role="dialog" aria-labelledby="popup-title-2" aria-modal="true">
-                      <button class="close-btn" onclick="togglePopup(2)" aria-label="Close project details">&times;</button>
-                      <h2 id="popup-title-2">Student form</h2>
-                      <img src="images/studentform.png" alt="Student form interface showing input fields for student data">
-                      <p>This web form was built using HTML, CSS, and JavaScript to create
-                        a data sheet for students.
-                      </p>
-                      <h4>Features:</h4>
-                      <ul>
-                      <li><strong>Responsive Design:</strong> Ensures compatibility across devices (desktop, tablet, and mobile).</li>
-                      <li><strong>Flexibility:</strong> The data can be add and remove easily.</li>
-                      </ul>
-                      <div class="button">
-                        <a href="https://karthi-g-520d.github.io/student-data-form/" class="btn" target="_blank" rel="noopener noreferrer">Live</a>
-                        <a href="https://github.com/karthi-g-520d/student-data-form/" class="btn" target="_blank" rel="noopener noreferrer">Source</a>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Trigger Button -->
-                  <button onclick="togglePopup(2)" class="link">More..</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row justify-content-evenly mt-4 px-4">
-<!--Dice roller-->
-          <div class="post col-md-4 game all col-10 mt-3 mt-md-0" data-aos="fade-up">
-            <div class="card">
-              <img src="images/dice.png"
-                   class="card-img-top"
-                   alt="Dice Roller Game Project - Generate and roll multiple dice with animations"/>
-              <div class="card-body text-center">
-                <h4 class="card-title">Dice roller</h4>
-                <span class="badge bg-secondary badge-pill">HTML&CSS</span>
-                <span class="badge bg-secondary badge-pill">JavaScript</span>
-                <span class="badge bg-secondary badge-pill mb-2">Game</span><br />
-                <div>
-                  <div class="popup" id="popup-box3">
-                    <div class="overlay" onclick="togglePopup(3)" aria-label="Close project details"></div>
-                    <div class="content" role="dialog" aria-labelledby="popup-title-3" aria-modal="true">
-                      <button class="close-btn" onclick="togglePopup(3)" aria-label="Close project details">&times;</button>
-                      <h2 id="popup-title-3">Dice roller</h2>
-                      <img src="images/dice.png" alt="Dice roller game interface showing dice and sum calculation">
-                      <p>You can generate "n" number of dice easily.
-                      </p>
-                      <h4>Features:</h4>
-                      <ul>
-                      <li><strong>Quicker:</strong> The generation of dice are quicker and have rolling effect.</li>
-                      <li><strong>Sum:</strong> Sum of dice values are shown at the bottom of the page.</li>
-                      </ul>
-                      <div class="button">
-                        <a href="https://karthi-g-520d.github.io/Dice-Roller/" class="btn" target="_blank" rel="noopener noreferrer">Live</a>
-                        <a href="https://github.com/karthi-g-520d/Dice-Roller" class="btn" target="_blank" rel="noopener noreferrer">Source</a>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Trigger Button -->
-                  <button onclick="togglePopup(3)" class="link">More..</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
+        <!-- Populated from config.json -->
       </div>
     </section>
     <!-- project section ends here -->
@@ -346,36 +180,7 @@
         <h5>Learning is about growing beyond who you were yesterday</h5>
       </div>
       <div class="edu">
-        <div class="edu-clg edu-box">
-          <h5>PSNA College Of Engineering and Technology, Dindigul.</h5>
-          <h6>Bachelor of Engineering in Mechanical Engineering</h6>
-          <h6><small>2020-2024</small></h6>
-          <h6>Grade: <small>8.31 CGPA</small></h6>
-          <p style="text-indent: 2em;">As a Mechanical Engineering graduate, I possess strong problem-solving and precision skills.
-             Combining this foundation with my passion for technology, I am venturing into IT. 
-             My college experience has equipped me to bridge the worlds of engineering and IT, 
-             applying efficiency and innovation to both realms, making me a versatile professional. </p>
-        </div>
-        <div class="edu-12 edu-box">
-          <h5>Syed Ammal Matriculation Boys Hr SEC School, Ramanathapuram.</h5>
-          <h6>HSC-Computer Science</h6>
-          <h6><small>2019-2020</small></h6>
-          <h6>Grade: <small>82.3 %</small></h6>
-          <p style="text-indent: 2em;">I've embraced a dynamic journey. 
-            My studies have fastered critical thinking and problem solving. 
-            Through my dedication and adaptability, I've honed essential skills that transcend disciplines, 
-            preparing me for future challenges and opportunities.</p>
-        </div>
-        <div class="edu-10 edu-box">
-          <h5>ST Antonys Matriculation School, Tiruchirappalli.</h5>
-          <h6>SSLC-X-STD</h6>
-          <h6><small>2017-2018</small></h6>
-          <h6>Grade: <small>77.4 %</small></h6>
-          <p style="text-indent: 2em;">I embarked on my educational journey enthusiasm. 
-            This pivotal year instilled a strong foundation in essential subjects and time management. 
-            I'd an opportunity to play in district level football team.It was a crucial step towards my academic and personal development.
-          </p>
-        </div>
+        <!-- Populated from config.json -->
       </div>
     </section>
     <!-- blog section ends here -->
@@ -388,7 +193,8 @@
             <h2>Get In Touch</h2>
             <hr>
           </div>
-          <input type="hidden" name="access_key" value="6ad9db65-655c-4031-8eba-a316b488d64b">
+          <!-- API Key populated from config.json -->
+          <input type="hidden" name="access_key" value="">
 
           <div class="form-group">
             <label for="contact-name">Your Name</label>
@@ -421,7 +227,7 @@
     </button>
 
     <footer class="text-center text-muted py-4" role="contentinfo">
-      <h3 class="text-white pt-4" data-aos="fade-up" aria-label="Portfolio Footer">Karthi G</h3>
+      <h3 class="text-white pt-4" data-aos="fade-up" aria-label="Portfolio Footer">Your Name</h3>
       <nav class="link-group mt-5" data-aos="fade-up" aria-label="Footer Navigation">
         <a href="#home">Home</a>
         <div class="vr"></div>
@@ -434,36 +240,11 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="social-links mt-5" data-aos="fade-up">
-        <a href="mailto:karthiknight30@gmail.com"
-           class="rounded-pill dribble"
-           aria-label="Email: karthiknight30@gmail.com">
-          <i class="fa-regular fa-envelope fa-lg" style="color: #e97f1c;"></i>
-        </a>
-        <a href="https://wa.me/8807884016"
-           class="rounded-pill whatsapp"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="WhatsApp: +91 8807884016">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/karthi-g-520d/"
-           class="rounded-pill behance"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="LinkedIn Profile">
-          <i class="fa-brands fa-linkedin fa-lg" style="color: #74C0FC;"></i>
-        </a>
-        <a href="https://www.instagram.com/knight.karthi?utm_source=qr/"
-           class="rounded-pill dribble"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Instagram: @knight.karthi">
-          <i class="fa-brands fa-instagram fa-lg" style="color: #962fbf;"></i>
-        </a>
+        <!-- Populated from config.json -->
       </div>
       <hr class="text-muted my-4" />
 
-      <p>Copyright 2024 Portfolio | All Rights Reserved.</p>
+      <p><!-- Copyright text populated from config.json --></p>
     </footer>
     <!-- footer section ends here -->
 
