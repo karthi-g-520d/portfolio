@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio of Karthi G - UI Developer specializing in React, HTML, CSS, JavaScript. View my projects and skills." />
     <title>Karthi_G - Portfolio</title>
 
     <!-- bootstrap css cdn link  -->
@@ -36,7 +37,8 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
     <!-- jquery cdn link  -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <!-- Removed: Using vanilla JavaScript instead -->
+
 
     <!---font awesome-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
@@ -50,9 +52,7 @@
       class="navbar navbar-expand-lg navbar-light bg-white sticky-top"
     >
       <div class="container-fluid px-5">
-        <a class="navbar-brand fw-bold fs-2" href="#" style="color: #3f396d"
-          >Portfolio</a
-        >
+        <a class="navbar-brand fw-bold fs-2" href="#home">Portfolio</a>
         <button
           class="nav-menu d-md-none"
           type="button"
@@ -86,7 +86,7 @@
             </li>
           </ul>
         </div>
-        <button class="c-btn ms-4 py-2 px-4 rounded-pill d-none d-md-block" onclick="document.location.href='#contact'">Contact</button>
+        <button class="c-btn ms-4 py-2 px-4 rounded-pill d-none d-md-block" data-scroll-to="contact">Contact</button>
       </div>
     </nav>
     <!-- navbar ends here -->
@@ -96,22 +96,28 @@
       <div class="row justify-content-evenly align-middle">
         <!-- here data-aos is used for adding aos animation  -->
         <div class="col-10 col-md-6 text-center text-md-start" data-aos="slide-right">
-          <h2 style="color: #3f396d">
+          <h2 class="home-title">
             Hello! I Am <br /><span class="c-orange">Karthi G</span>
           </h2>
-          <p class="text-muted">
+          <p class="text-muted home-description">
             <strong>A skilled UI Developer</strong> with strong problem-solving and programming abilities.
              Passionate about staying updated with the latest frontend technologies,
              I excel in creating dynamic and user-friendly web experiences. Collaborative and quality-focused,
               I thrive in team environments and am eager to contribute creativity and innovative ideas to bring projects to life.
           </p>
-          <button class="c-btn h-btn mt-3 py-3 px-5 rounded-pill" onclick="document.location.href='https://drive.google.com/drive/folders/10jF4C6K8mz8Vny5x93wy5SfqKnTDFP-q?usp=sharing'">
+          <a href="https://drive.google.com/drive/folders/10jF4C6K8mz8Vny5x93wy5SfqKnTDFP-q?usp=sharing"
+             class="c-btn h-btn mt-3 py-3 px-5 rounded-pill"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="View Resume - Opens in new window">
             View Resume
-          </button>
-          <a href="" class="link ms-4 d-none">See My Work</a>
+          </a>
         </div>
         <div class="col-10 col-md-4 d-none d-md-block">
-          <img src="images/banner-01.webp" class="img-fluid" alt="" />
+          <img src="images/banner-01.webp"
+               class="img-fluid"
+               alt="Karthi G - UI Developer Profile Banner with animated illustration"
+               loading="lazy" />
         </div>
       </div>
     </section>
@@ -126,11 +132,11 @@
           <h2>Frontend</h2>
           <div class="skill-left">
             <div class="skill">
-              <img src="images/skills/s9.png" alt="">
+              <img src="images/skills/s9.png" alt="React JavaScript Library Logo">
               <p>React</p>
             </div>
             <div class="skill">
-              <img src="images/skills/s4.png" alt="">
+              <img src="images/skills/s4.png" alt="Python Programming Language Logo">
               <p>Python</p>
             </div>
           </div>
@@ -139,23 +145,23 @@
           <h2>Others</h2>
           <div class="skill-right">
             <div class="skill">
-              <img src="images/skills/s6.png" alt="">
+              <img src="images/skills/s6.png" alt="GitHub Version Control Logo">
               <p>Git Hub</p>
             </div>
             <div class="skill">
-              <img src="images/skills/s8.png" alt="">
+              <img src="images/skills/s8.png" alt="SAP Enterprise Software Logo">
               <p>SAP</p>
             </div>
             <div class="skill">
-              <img src="images/skills/s5.png" alt="">
+              <img src="images/skills/s5.png" alt="MySQL Database Logo">
               <p>My SQL</p>
             </div>
             <div class="skill">
-              <img src="images/skills/s10.png" alt="">
+              <img src="images/skills/s10.png" alt="Azure Function App Logo">
               <p>Funct App</p>
             </div>
             <div class="skill">
-              <img src="images/skills/s11.png" alt="">
+              <img src="images/skills/s11.png" alt="Azure Cosmos DB Database Logo">
               <p>Cosmos DB</p>
             </div>
         </div>
@@ -179,39 +185,41 @@
         <button class="filter-item" data-filter="website">Website</button>
       </div>
       <div class="portfolio-body">
-        <div class="row justify-content-evenly px-4">                                <!--row 1 starts-->
-<!-- ecomerce-->          
+        <div class="row justify-content-evenly px-4">
+<!-- ecommerce-->
           <div class="post col-md-4 webapp all col-10 mt-3 mt-md-0" data-aos="fade-up">
             <div class="card">
-              <img src="images/ecommerce.png"class="card-img-top"alt="..."/>
+              <img src="images/ecommerce.png"
+                   class="card-img-top"
+                   alt="Ecommerce Website Project - Interactive shopping experience built with HTML, CSS, JavaScript"/>
               <div class="card-body text-center">
                 <h4 class="card-title">Ecommerce Web page</h4>
                 <span class="badge bg-secondary badge-pill">HTML&CSS</span>
                 <span class="badge bg-secondary badge-pill">JavaScript</span>
-                <span class="badge bg-secondary badge-pill mb-2">Web App</span
-                ><br />
+                <span class="badge bg-secondary badge-pill mb-2">Web App</span><br />
                 <div>
-                  <div class="post col-md-4 webapp all col-10 mt-3 mt-md-0" data-aos="fade-up"></div>
                   <div class="popup" id="popup-box1">
-                      <div class="overlay" onclick="togglePopup(1)"></div>
-                      <div class="content">
-                          <span class="close-btn" onclick="togglePopup(1)">&times;</span>
-                          <h2>Ecommerce web page</h2>
-                          <img src="images/ecommerce.png" alt="">
+                      <div class="overlay" onclick="togglePopup(1)" aria-label="Close project details"></div>
+                      <div class="content" role="dialog" aria-labelledby="popup-title-1" aria-modal="true">
+                          <button class="close-btn" onclick="togglePopup(1)" aria-label="Close project details">&times;</button>
+                          <h2 id="popup-title-1">Ecommerce web page</h2>
+                          <img src="images/ecommerce.png" alt="Ecommerce website screenshot showing product listings and shopping cart">
                           <p>This e-commerce website was built using HTML, CSS, and JavaScript to create
                             an interactive and user-friendly shopping experience.
                        </p>
                        <h4>Features:</h4>
+                       <ul>
                        <li><strong>Responsive Design:</strong> Ensures compatibility across devices (desktop, tablet, and mobile).</li>
                        <li><strong>Dynamic Content:</strong> JavaScript enables interactive elements like button clicks, popups, or cart management.</li>
                        <li><strong>Modern Styling: </strong>CSS adds visual appeal through layouts, hover effects, and smooth animations.</li>
+                       </ul>
                        <div class="button">
-                           <button onclick="document.location='https://karthi-g-520d.github.io/Ecommerce/'">Live</button>
-                           <button onclick="document.location='https://github.com/karthi-g-520d/Ecommerce'">Source</button>
+                           <a href="https://karthi-g-520d.github.io/Ecommerce/" class="btn" target="_blank" rel="noopener noreferrer">Live</a>
+                           <a href="https://github.com/karthi-g-520d/Ecommerce" class="btn" target="_blank" rel="noopener noreferrer">Source</a>
                        </div>
                    </div>
                </div>
-              
+
                   <!-- Trigger Button -->
                   <button onclick="togglePopup(1)" class="link">More..</button>
                 </div>
@@ -222,30 +230,32 @@
 <!--student form-->
           <div class="post col-md-4 website all col-10 mt-3 mt-md-0" data-aos="fade-up">
             <div class="card">
-              <img src="images/studentform.png"class="card-img-top"alt="..."/>
+              <img src="images/studentform.png"
+                   class="card-img-top"
+                   alt="Student Data Form Project - Web form for managing student information"/>
               <div class="card-body text-center">
                 <h4 class="card-title">Student Form</h4>
                 <span class="badge bg-secondary badge-pill">HTML&CSS</span>
                 <span class="badge bg-secondary badge-pill">JavaScript</span>
-                <span class="badge bg-secondary badge-pill mb-2">Website</span
-                ><br />
+                <span class="badge bg-secondary badge-pill mb-2">Website</span><br />
                 <div>
-                  <div class="post col-md-4 webapp all col-10 mt-3 mt-md-0" data-aos="fade-up"></div>
                   <div class="popup" id="popup-box2">
-                    <div class="overlay" onclick="togglePopup(2)"></div>
-                    <div class="content">
-                      <span class="close-btn" onclick="togglePopup(2)">&times;</span>
-                      <h2>Student form</h2>
-                      <img src="images/studentform.png" alt="">
+                    <div class="overlay" onclick="togglePopup(2)" aria-label="Close project details"></div>
+                    <div class="content" role="dialog" aria-labelledby="popup-title-2" aria-modal="true">
+                      <button class="close-btn" onclick="togglePopup(2)" aria-label="Close project details">&times;</button>
+                      <h2 id="popup-title-2">Student form</h2>
+                      <img src="images/studentform.png" alt="Student form interface showing input fields for student data">
                       <p>This web form was built using HTML, CSS, and JavaScript to create
                         a data sheet for students.
                       </p>
                       <h4>Features:</h4>
+                      <ul>
                       <li><strong>Responsive Design:</strong> Ensures compatibility across devices (desktop, tablet, and mobile).</li>
                       <li><strong>Flexibility:</strong> The data can be add and remove easily.</li>
+                      </ul>
                       <div class="button">
-                        <button onclick="document.location='https://karthi-g-520d.github.io/student-data-form/'">Live</button>
-                        <button onclick="document.location='https://github.com/karthi-g-520d/student-data-form/'">Source</button>
+                        <a href="https://karthi-g-520d.github.io/student-data-form/" class="btn" target="_blank" rel="noopener noreferrer">Live</a>
+                        <a href="https://github.com/karthi-g-520d/student-data-form/" class="btn" target="_blank" rel="noopener noreferrer">Source</a>
                       </div>
                     </div>
                   </div>
@@ -255,35 +265,37 @@
               </div>
             </div>
           </div>
-        </div>                                                                    <!--row 1 ends-->
+        </div>
 
-        <div class="row justify-content-evenly mt-4 px-4">                        <!--row 2 starts-->
+        <div class="row justify-content-evenly mt-4 px-4">
 <!--Dice roller-->
           <div class="post col-md-4 game all col-10 mt-3 mt-md-0" data-aos="fade-up">
             <div class="card">
-              <img src="images/dice.png"class="card-img-top"alt="..."/>
+              <img src="images/dice.png"
+                   class="card-img-top"
+                   alt="Dice Roller Game Project - Generate and roll multiple dice with animations"/>
               <div class="card-body text-center">
                 <h4 class="card-title">Dice roller</h4>
                 <span class="badge bg-secondary badge-pill">HTML&CSS</span>
                 <span class="badge bg-secondary badge-pill">JavaScript</span>
-                <span class="badge bg-secondary badge-pill mb-2">Game</span
-                ><br />
+                <span class="badge bg-secondary badge-pill mb-2">Game</span><br />
                 <div>
-                  <div class="post col-md-4 webapp all col-10 mt-3 mt-md-0" data-aos="fade-up"></div>
                   <div class="popup" id="popup-box3">
-                    <div class="overlay" onclick="togglePopup(3)"></div>
-                    <div class="content">
-                      <span class="close-btn" onclick="togglePopup(3)">&times;</span>
-                      <h2>Dice roller</h2>
-                      <img src="images/dice.png" alt="">
+                    <div class="overlay" onclick="togglePopup(3)" aria-label="Close project details"></div>
+                    <div class="content" role="dialog" aria-labelledby="popup-title-3" aria-modal="true">
+                      <button class="close-btn" onclick="togglePopup(3)" aria-label="Close project details">&times;</button>
+                      <h2 id="popup-title-3">Dice roller</h2>
+                      <img src="images/dice.png" alt="Dice roller game interface showing dice and sum calculation">
                       <p>You can generate "n" number of dice easily.
                       </p>
                       <h4>Features:</h4>
-                      <li><strong>Quicker</strong>The generation of dice are quicker and have rolling effect.</li>
+                      <ul>
+                      <li><strong>Quicker:</strong> The generation of dice are quicker and have rolling effect.</li>
                       <li><strong>Sum:</strong> Sum of dice values are shown at the bottom of the page.</li>
+                      </ul>
                       <div class="button">
-                        <button onclick="document.location='https://karthi-g-520d.github.io/Dice-Roller/'">Live</button>
-                        <button onclick="document.location='https://github.com/karthi-g-520d/Dice-Roller'">Source</button>
+                        <a href="https://karthi-g-520d.github.io/Dice-Roller/" class="btn" target="_blank" rel="noopener noreferrer">Live</a>
+                        <a href="https://github.com/karthi-g-520d/Dice-Roller" class="btn" target="_blank" rel="noopener noreferrer">Source</a>
                       </div>
                     </div>
                   </div>
@@ -294,7 +306,7 @@
             </div>
           </div>
 
-        </div>                                                                     <!--row 2 ends-->
+        </div>
 
       </div>
     </section>
@@ -371,16 +383,29 @@
     <!-- contact section starts -->
      <section id="contact">
       <div class="contact-container">
-        <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-left" aria-label="Contact Form">
           <div class="contact-left-title">
             <h2>Get In Touch</h2>
             <hr>
           </div>
           <input type="hidden" name="access_key" value="6ad9db65-655c-4031-8eba-a316b488d64b">
-          <input type="text" name="name" placeholder="Your Name" class="contact-inputs" required>
-          <input type="email" name="email" placeholder="Your Email" class="contact-inputs" required>
-          <textarea name="message" placeholder="Your Message" class="contact-inputs" required></textarea>
-          <button type="submit">Submit</button>
+
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" name="name" placeholder="Your Name" class="contact-inputs" required aria-required="true">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Your Email</label>
+            <input type="email" id="contact-email" name="email" placeholder="Your Email" class="contact-inputs" required aria-required="true">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Your Message</label>
+            <textarea id="contact-message" name="message" placeholder="Your Message" class="contact-inputs" required aria-required="true"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" aria-label="Submit contact form">Submit</button>
         </form>
       </div>
     </section>
@@ -395,33 +420,46 @@
       <i class="bi bi-arrow-up"></i>
     </button>
 
-    <!-- footer section starts  -->
-    <footer class="text-center text-muted py-4">
-      <h3 class="text-white pt-4" data-aos="fade-up">Karthi G</h3>
-      <div class="link-group mt-5" data-aos="fade-up">
+    <footer class="text-center text-muted py-4" role="contentinfo">
+      <h3 class="text-white pt-4" data-aos="fade-up" aria-label="Portfolio Footer">Karthi G</h3>
+      <nav class="link-group mt-5" data-aos="fade-up" aria-label="Footer Navigation">
         <a href="#home">Home</a>
         <div class="vr"></div>
-        <a href="#skills">skills</a>
+        <a href="#skills">Skills</a>
         <div class="vr"></div>
         <a href="#portfolio">Projects</a>
         <div class="vr"></div>
         <a href="#blog">Education</a>
         <div class="vr"></div>
         <a href="#contact">Contact</a>
-      </div>
+      </nav>
       <div class="social-links mt-5" data-aos="fade-up">
-        <button href="" class="rounded-pill dribble" onclick="document.location.href='mailto:karthiknight30@gmail.com'">
+        <a href="mailto:karthiknight30@gmail.com"
+           class="rounded-pill dribble"
+           aria-label="Email: karthiknight30@gmail.com">
           <i class="fa-regular fa-envelope fa-lg" style="color: #e97f1c;"></i>
-        </button>
-        <button href="" class="rounded-pill whatsapp" onclick="document.location.href='https://wa.me/8807884016'">
+        </a>
+        <a href="https://wa.me/8807884016"
+           class="rounded-pill whatsapp"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="WhatsApp: +91 8807884016">
           <i class="bi bi-whatsapp"></i>
-        </button>
-        <button href="" class="rounded-pill behance" onclick="document.location.href='https://www.linkedin.com/in/karthi-g-520d/'">
+        </a>
+        <a href="https://www.linkedin.com/in/karthi-g-520d/"
+           class="rounded-pill behance"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn Profile">
           <i class="fa-brands fa-linkedin fa-lg" style="color: #74C0FC;"></i>
-        </button>
-        <button href="" class="rounded-pill dribble" onclick="document.location.href='https://www.instagram.com/knight.karthi?utm_source=qr/'">
+        </a>
+        <a href="https://www.instagram.com/knight.karthi?utm_source=qr/"
+           class="rounded-pill dribble"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram: @knight.karthi">
           <i class="fa-brands fa-instagram fa-lg" style="color: #962fbf;"></i>
-        </button>
+        </a>
       </div>
       <hr class="text-muted my-4" />
 
@@ -429,7 +467,10 @@
     </footer>
     <!-- footer section ends here -->
 
-      <!-- bootstrap javascript cdn link  -->
+    <!-- Custom config loader -->
+    <script src="js/config-loader.js"></script>
+
+    <!-- bootstrap javascript cdn link  -->
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
@@ -447,6 +488,5 @@
     </script>
     <!-- custom js file linking -->
     <script src="js/script.js"></script>
-    <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
   </body>
 </html>

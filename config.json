@@ -1,0 +1,247 @@
+{
+  "site": {
+    "title": "Karthi_G - Portfolio",
+    "name": "Karthi G",
+    "profession": "UI Developer",
+    "description": "A skilled UI Developer with strong problem-solving and programming abilities. Passionate about staying updated with the latest frontend technologies.",
+    "copyright": "Copyright 2024 Portfolio | All Rights Reserved"
+  },
+  "colors": {
+    "primary": "#3f396d",
+    "secondary": "#fca61f",
+    "accent": "#6f34fe",
+    "dark": "#211e39",
+    "lightPurple": "#2c1a35",
+    "white": "#fff",
+    "darkGray": "#333",
+    "mediumGray": "#666",
+    "lightGray": "#6c757d",
+    "placeholderGray": "#a9a9a9",
+    "borderGray": "#504A6F",
+    "lightBg": "#f2f2ff",
+    "skillBg": "#513d9dd4",
+    "skillBorder": "#ffffff",
+    "educationBg": "#EEF7FF",
+    "educationCardBg": "#e7e9ea",
+    "contactGradient": "#ffdad5",
+    "contactGradient2": "#fff7f9",
+    "formBorderFocus": "#ff994f",
+    "lightPink": "#ff7e5f",
+    "lightRed": "#fa6d86",
+    "instagramPurple": "#962fbf",
+    "linkedinBlue": "#74C0FC",
+    "whatsappGreen": "#25D366",
+    "errorRed": "#f33a7e"
+  },
+  "fonts": {
+    "family": "Josefin Sans",
+    "fallback": "sans-serif",
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "spacing": {
+    "xs": "10px",
+    "sm": "15px",
+    "md": "20px",
+    "lg": "30px",
+    "xl": "40px",
+    "xxl": "50px"
+  },
+  "animations": {
+    "duration": {
+      "fast": "0.2s",
+      "normal": "0.3s",
+      "slow": "1s",
+      "aos": "1000ms"
+    },
+    "easing": "ease-in-out",
+    "hover": {
+      "translateY": "-20px",
+      "duration": "1s"
+    },
+    "float": {
+      "duration": "4s",
+      "translateX": "-24px"
+    }
+  },
+  "breakpoints": {
+    "mobile": "600px",
+    "tablet": "768px",
+    "desktop": "992px",
+    "large": "1200px"
+  },
+  "sizing": {
+    "navbar": {
+      "fontSize": "1.1rem",
+      "brandSize": "2rem"
+    },
+    "home": {
+      "h2FontSize": "3rem",
+      "h2LineHeight": "4rem",
+      "highlightFontSize": "4rem",
+      "pFontSize": "1.2rem"
+    },
+    "skill": {
+      "boxWidth": "30%",
+      "skillSize": "90px",
+      "imageSize": "40px",
+      "borderRadius": "10px"
+    },
+    "popup": {
+      "width": "400px",
+      "mobileWidth": "90vw",
+      "maxWidth": "500px",
+      "mobileMaxWidth": "95vw",
+      "maxHeight": "85vh",
+      "borderRadius": "10px",
+      "padding": "20px",
+      "mobilePadding": "15px",
+      "imageWidth": "300px",
+      "closeButtonSize": "30px",
+      "mobileCloseButtonSize": "40px"
+    },
+    "contact": {
+      "formWidth": "400px",
+      "inputHeight": "50px",
+      "textareaHeight": "140px",
+      "buttonPadding": "15px 30px",
+      "borderRadius": "50px",
+      "modalBorderRadius": "20px"
+    },
+    "education": {
+      "boxWidth": "60%",
+      "mobileBoxWidth": "70%",
+      "borderRadius": "10px"
+    }
+  },
+  "forms": {
+    "web3formsKey": "6ad9db65-655c-4031-8eba-a316b488d64b",
+    "placeholders": {
+      "name": "Your Name",
+      "email": "Your Email",
+      "message": "Your Message"
+    },
+    "submitText": "Submit",
+    "submitSpinnerText": "Submitting..."
+  },
+  "social": {
+    "email": "karthiknight30@gmail.com",
+    "whatsapp": "8807884016",
+    "linkedin": "https://www.linkedin.com/in/karthi-g-520d/",
+    "instagram": "https://www.instagram.com/knight.karthi?utm_source=qr/",
+    "github": "https://github.com/karthi-g-520d",
+    "resume": "https://drive.google.com/drive/folders/10jF4C6K8mz8Vny5x93wy5SfqKnTDFP-q?usp=sharing"
+  },
+  "projects": [
+    {
+      "id": 1,
+      "title": "Ecommerce Web page",
+      "category": "webapp",
+      "image": "images/ecommerce.png",
+      "tags": ["HTML&CSS", "JavaScript", "Web App"],
+      "description": "This e-commerce website was built using HTML, CSS, and JavaScript to create an interactive and user-friendly shopping experience.",
+      "features": [
+        "Responsive Design: Ensures compatibility across devices (desktop, tablet, and mobile).",
+        "Dynamic Content: JavaScript enables interactive elements like button clicks, popups, or cart management.",
+        "Modern Styling: CSS adds visual appeal through layouts, hover effects, and smooth animations."
+      ],
+      "links": {
+        "live": "https://karthi-g-520d.github.io/Ecommerce/",
+        "source": "https://github.com/karthi-g-520d/Ecommerce"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Student Form",
+      "category": "website",
+      "image": "images/studentform.png",
+      "tags": ["HTML&CSS", "JavaScript", "Website"],
+      "description": "This web form was built using HTML, CSS, and JavaScript to create a data sheet for students.",
+      "features": [
+        "Responsive Design: Ensures compatibility across devices (desktop, tablet, and mobile).",
+        "Flexibility: The data can be add and remove easily."
+      ],
+      "links": {
+        "live": "https://karthi-g-520d.github.io/student-data-form/",
+        "source": "https://github.com/karthi-g-520d/student-data-form/"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Dice roller",
+      "category": "game",
+      "image": "images/dice.png",
+      "tags": ["HTML&CSS", "JavaScript", "Game"],
+      "description": "You can generate 'n' number of dice easily.",
+      "features": [
+        "Quicker: The generation of dice are quicker and have rolling effect.",
+        "Sum: Sum of dice values are shown at the bottom of the page."
+      ],
+      "links": {
+        "live": "https://karthi-g-520d.github.io/Dice-Roller/",
+        "source": "https://github.com/karthi-g-520d/Dice-Roller"
+      }
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "PSNA College Of Engineering and Technology, Dindigul",
+      "degree": "Bachelor of Engineering in Mechanical Engineering",
+      "period": "2020-2024",
+      "grade": "8.31 CGPA",
+      "description": "As a Mechanical Engineering graduate, I possess strong problem-solving and precision skills. Combining this foundation with my passion for technology, I am venturing into IT. My college experience has equipped me to bridge the worlds of engineering and IT, applying efficiency and innovation to both realms, making me a versatile professional."
+    },
+    {
+      "id": 2,
+      "institution": "Syed Ammal Matriculation Boys Hr SEC School, Ramanathapuram",
+      "degree": "HSC-Computer Science",
+      "period": "2019-2020",
+      "grade": "82.3 %",
+      "description": "I've embraced a dynamic journey. My studies have fostered critical thinking and problem solving. Through my dedication and adaptability, I've honed essential skills that transcend disciplines, preparing me for future challenges and opportunities."
+    },
+    {
+      "id": 3,
+      "institution": "ST Antonys Matriculation School, Tiruchirappalli",
+      "degree": "SSLC-X-STD",
+      "period": "2017-2018",
+      "grade": "77.4 %",
+      "description": "I embarked on my educational journey with enthusiasm. This pivotal year instilled a strong foundation in essential subjects and time management. I'd an opportunity to play in district level football team. It was a crucial step towards my academic and personal development."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": [
+        { "name": "React", "image": "images/skills/s9.png" },
+        { "name": "Python", "image": "images/skills/s4.png" }
+      ]
+    },
+    {
+      "category": "Others",
+      "items": [
+        { "name": "Git Hub", "image": "images/skills/s6.png" },
+        { "name": "SAP", "image": "images/skills/s8.png" },
+        { "name": "My SQL", "image": "images/skills/s5.png" },
+        { "name": "Funct App", "image": "images/skills/s10.png" },
+        { "name": "Cosmos DB", "image": "images/skills/s11.png" }
+      ]
+    }
+  ],
+  "scrollspy": {
+    "offset": 100
+  },
+  "aos": {
+    "duration": 1000,
+    "offset": 50
+  },
+  "accessibility": {
+    "focusOutlineWidth": "2px",
+    "focusOutlineOffset": "2px"
+  }
+}
