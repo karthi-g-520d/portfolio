@@ -1,6 +1,10 @@
-// Config Loader - Loads configuration from config.json
+// ============================================================
+// CONFIG LOADER - Loads configuration from config.json
+// ============================================================
+
 let CONFIG = {};
 
+// Load config when page loads
 async function loadConfig() {
   try {
     const response = await fetch('./config.json');
@@ -8,12 +12,16 @@ async function loadConfig() {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     CONFIG = await response.json();
-    console.log('Config loaded successfully', CONFIG);
-    initializeApp();
+    console.log('✅ Config loaded successfully:', CONFIG);
+
+    // Wait for DOM to be ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', populateAllContent);
+    } else {
+      populateAllContent();
+    }
   } catch (error) {
-    console.error('Error loading config:', error);
-    // Fallback - continue with empty config
-    initializeApp();
+    console.error('❌ Error loading config:', error);
   }
 }
 
@@ -33,74 +41,124 @@ function getConfigValue(path, defaultValue = '') {
   return value || defaultValue;
 }
 
-// Set CSS variable from config
+// ============================================================
+// TOGGLE POPUP FUNCTION (needed for project modals)
+// ============================================================
+window.togglePopup = function(x) {
+  const popup = document.getElementById('popup-box' + x);
+  if (!popup) return;
+
+  const isActive = popup.classList.contains('active');
+
+  if (isActive) {
+    popup.classList.remove('active');
+    document.body.classList.remove('modal-open');
+    document.removeEventListener('keydown', handleEscapeKey);
+  } else {
+    const activePopups = document.querySelectorAll('.popup.active');
+    activePopups.forEach(activePopup => {
+      activePopup.classList.remove('active');
+    });
+
+    document.body.classList.add('modal-open');
+    popup.classList.add('active');
+    document.addEventListener('keydown', handleEscapeKey);
+    const closeBtn = popup.querySelector('.close-btn');
+    if (closeBtn) {
+      setTimeout(() => closeBtn.focus(), 100);
+    }
+  }
+};
+
+// Handle Escape key to close popup
+function handleEscapeKey(event) {
+  if (event.key === 'Escape') {
+    const activePopups = document.querySelectorAll('.popup.active');
+    activePopups.forEach(popup => {
+      popup.classList.remove('active');
+    });
+    document.body.classList.remove('modal-open');
+    document.removeEventListener('keydown', handleEscapeKey);
+  }
+}
+
+// ============================================================
 function setCSSVariables() {
   const root = document.documentElement;
   const colors = CONFIG.colors || {};
   const spacing = CONFIG.spacing || {};
 
-  // Set color variables
   Object.entries(colors).forEach(([key, value]) => {
     root.style.setProperty(`--color-${key}`, value);
   });
 
-  // Set spacing variables
   Object.entries(spacing).forEach(([key, value]) => {
     root.style.setProperty(`--spacing-${key}`, value);
   });
+
+  console.log('✅ CSS Variables set');
 }
 
-// Populate page title and meta description
+// ============================================================
+// POPULATE SITE METADATA
+// ============================================================
 function populateSiteMetadata() {
-  if (CONFIG.site) {
-    document.title = CONFIG.site.title || document.title;
+  if (!CONFIG.site) return;
 
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription && CONFIG.site.description) {
-      metaDescription.setAttribute('content', CONFIG.site.description);
-    }
+  document.title = CONFIG.site.title || document.title;
+
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if (metaDescription && CONFIG.site.description) {
+    metaDescription.setAttribute('content', CONFIG.site.description);
   }
+
+  console.log('✅ Site metadata populated');
 }
 
-// Populate home section
+// ============================================================
+// POPULATE HOME SECTION
+// ============================================================
 function populateHomeSection() {
-  const homeSection = document.querySelector('.home');
-  if (!homeSection || !CONFIG.site) return;
+  const homeTitle = document.querySelector('.home-title .c-orange');
+  const homeDesc = document.querySelector('.home-description');
+  const resumeBtn = document.querySelector('.home .c-btn');
 
-  const nameElement = homeSection.querySelector('.c-orange');
-  const descElement = homeSection.querySelector('.home-description');
-  const resumeBtn = homeSection.querySelector('.c-btn');
+  if (CONFIG.site) {
+    if (homeTitle) {
+      homeTitle.textContent = CONFIG.site.name || 'Your Name';
+      console.log('✅ Home title set to:', CONFIG.site.name);
+    }
 
-  if (nameElement) {
-    nameElement.textContent = CONFIG.site.name || nameElement.textContent;
-  }
-
-  if (descElement) {
-    descElement.innerHTML = `<strong>${CONFIG.site.profession || 'Developer'}</strong> ${CONFIG.site.description || descElement.innerHTML}`;
+    if (homeDesc && CONFIG.site) {
+      let descText = `<strong>${CONFIG.site.profession || 'UI Developer'}</strong> ${CONFIG.site.description || 'Welcome to my portfolio'}`;
+      homeDesc.innerHTML = descText;
+      console.log('✅ Home description populated');
+    }
   }
 
   if (resumeBtn && CONFIG.social && CONFIG.social.resume) {
     resumeBtn.href = CONFIG.social.resume;
+    console.log('✅ Resume button link set');
   }
 }
 
-// Populate skills section dynamically
+// ============================================================
+// POPULATE SKILLS SECTION
+// ============================================================
 function populateSkillsSection() {
-  const skillsSection = document.querySelector('.skills');
-  if (!skillsSection || !CONFIG.skills) return;
+  const skillGroup = document.querySelector('.skill-group');
+  if (!skillGroup || !CONFIG.skills) return;
 
-  const skillGroup = skillsSection.querySelector('.skill-group');
-  if (!skillGroup) return;
-
-  // Clear existing content
   skillGroup.innerHTML = '';
 
-  // Generate skill boxes from config
-  CONFIG.skills.forEach(skillCategory => {
+  CONFIG.skills.forEach((skillCategory, index) => {
     const skillBox = document.createElement('div');
     skillBox.className = 'skill-box';
 
-    let skillsHTML = `<h2>${skillCategory.category}</h2><div class="skill-${skillCategory.category.toLowerCase()}">`;
+    // Determine if this is left or right box for proper CSS styling
+    const containerClass = index === 0 ? 'skill-left' : 'skill-right';
+
+    let skillsHTML = `<h2>${skillCategory.category}</h2><div class="${containerClass}">`;
 
     skillCategory.items.forEach(skill => {
       skillsHTML += `
@@ -115,24 +173,45 @@ function populateSkillsSection() {
     skillBox.innerHTML = skillsHTML;
     skillGroup.appendChild(skillBox);
   });
+
+  console.log('✅ Skills section populated');
 }
 
-// Populate projects section dynamically
+// ============================================================
+// POPULATE PROJECTS SECTION
+// ============================================================
 function populateProjectsSection() {
-  const portfolioSection = document.querySelector('.portfolio-body');
-  if (!portfolioSection || !CONFIG.projects) return;
+  const filterContainer = document.getElementById('myBtnContainer');
+  const portfolioBody = document.querySelector('.portfolio-body');
 
-  portfolioSection.innerHTML = '';
+  if (!portfolioBody || !CONFIG.projects) return;
 
+  portfolioBody.innerHTML = '';
+
+  // Generate filter buttons
+  if (filterContainer) {
+    filterContainer.innerHTML = '';
+    const categories = new Set(['all']);
+    CONFIG.projects.forEach(p => categories.add(p.category));
+
+    categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'filter-item';
+      btn.setAttribute('data-filter', cat);
+      btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+      filterContainer.appendChild(btn);
+    });
+  }
+
+  // Generate project cards
   let currentRow = null;
   let itemCount = 0;
 
   CONFIG.projects.forEach((project, index) => {
-    // Create new row every 2 items
     if (itemCount % 2 === 0) {
       currentRow = document.createElement('div');
-      currentRow.className = 'row justify-content-evenly px-4' + (itemCount > 0 ? ' mt-4' : '');
-      portfolioSection.appendChild(currentRow);
+      currentRow.className = 'row justify-content-evenly g-4' + (itemCount > 0 ? ' mt-4' : '');
+      portfolioBody.appendChild(currentRow);
     }
 
     const projectCard = document.createElement('div');
@@ -155,7 +234,7 @@ function populateProjectsSection() {
 
     const projectHTML = `
       <div class="card">
-        <img src="${project.image}" class="card-img-top" alt="${project.title} - ${project.description}" loading="lazy"/>
+        <img src="${project.image}" class="card-img-top" alt="${project.title}" loading="lazy"/>
         <div class="card-body text-center">
           <h4 class="card-title">${project.title}</h4>
           ${tagsHTML}<br />
@@ -163,9 +242,9 @@ function populateProjectsSection() {
             <div class="popup" id="popup-box${index + 1}">
               <div class="overlay" onclick="togglePopup(${index + 1})" aria-label="Close project details"></div>
               <div class="content" role="dialog" aria-labelledby="popup-title-${index + 1}" aria-modal="true">
-                <button class="close-btn" onclick="togglePopup(${index + 1})" aria-label="Close project details">&times;</button>
+                <button class="close-btn" onclick="togglePopup(${index + 1})" aria-label="Close">&times;</button>
                 <h2 id="popup-title-${index + 1}">${project.title}</h2>
-                <img src="${project.image}" alt="${project.title} screenshot" loading="lazy">
+                <img src="${project.image}" alt="${project.title}" loading="lazy">
                 <p>${project.description}</p>
                 ${project.features ? '<h4>Features:</h4><ul>' + featuresHTML + '</ul>' : ''}
                 <div class="button">
@@ -185,35 +264,12 @@ function populateProjectsSection() {
     itemCount++;
   });
 
-  // Update filter buttons if not already done
-  updateFilterButtons();
+  console.log('✅ Projects section populated');
 }
 
-// Update filter buttons data-filter values
-function updateFilterButtons() {
-  const filterContainer = document.getElementById('myBtnContainer');
-  if (!filterContainer || !CONFIG.projects) return;
-
-  // Get unique categories from projects
-  const categories = new Set(['all']);
-  CONFIG.projects.forEach(project => {
-    categories.add(project.category);
-  });
-
-  // Only update if buttons don't exist
-  if (filterContainer.querySelectorAll('.filter-item').length <= 1) {
-    filterContainer.innerHTML = '';
-    categories.forEach(category => {
-      const btn = document.createElement('button');
-      btn.className = 'filter-item';
-      btn.setAttribute('data-filter', category);
-      btn.textContent = category.charAt(0).toUpperCase() + category.slice(1);
-      filterContainer.appendChild(btn);
-    });
-  }
-}
-
-// Populate education section dynamically
+// ============================================================
+// POPULATE EDUCATION SECTION
+// ============================================================
 function populateEducationSection() {
   const eduSection = document.querySelector('.edu');
   if (!eduSection || !CONFIG.education) return;
@@ -235,152 +291,114 @@ function populateEducationSection() {
     eduBox.innerHTML = eduHTML;
     eduSection.appendChild(eduBox);
   });
+
+  console.log('✅ Education section populated');
 }
 
-// Populate footer with dynamic content
-function populateFooter() {
-  const footer = document.querySelector('footer');
-  if (!footer) return;
+// ============================================================
+// POPULATE CONTACT FORM
+// ============================================================
+function populateFormSection() {
+  const form = document.querySelector('.contact-left');
+  if (!form || !CONFIG.forms) return;
 
-  const nameElement = footer.querySelector('h3');
-  if (nameElement && CONFIG.site) {
-    nameElement.textContent = CONFIG.site.name || nameElement.textContent;
+  const accessKeyInput = form.querySelector('input[name="access_key"]');
+  if (accessKeyInput && CONFIG.forms.web3formsKey) {
+    accessKeyInput.value = CONFIG.forms.web3formsKey;
+    console.log('✅ Form API key set');
   }
 
-  const copyrightElement = footer.querySelector('p');
-  if (copyrightElement && CONFIG.site) {
-    copyrightElement.textContent = CONFIG.site.copyright || copyrightElement.textContent;
+  if (CONFIG.forms.placeholders) {
+    const nameInput = form.querySelector('input[name="name"]');
+    if (nameInput) nameInput.placeholder = CONFIG.forms.placeholders.name || nameInput.placeholder;
+
+    const emailInput = form.querySelector('input[name="email"]');
+    if (emailInput) emailInput.placeholder = CONFIG.forms.placeholders.email || emailInput.placeholder;
+
+    const messageInput = form.querySelector('textarea[name="message"]');
+    if (messageInput) messageInput.placeholder = CONFIG.forms.placeholders.message || messageInput.placeholder;
+  }
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  if (submitBtn && CONFIG.forms.submitText) {
+    submitBtn.textContent = CONFIG.forms.submitText;
+  }
+
+  console.log('✅ Form section populated');
+}
+
+// ============================================================
+// POPULATE FOOTER
+// ============================================================
+function populateFooter() {
+  const footerName = document.querySelector('footer h3');
+  if (footerName && CONFIG.site) {
+    footerName.textContent = CONFIG.site.name || 'Your Name';
+    console.log('✅ Footer name set');
+  }
+
+  const footerCopy = document.querySelector('footer p');
+  if (footerCopy && CONFIG.site) {
+    footerCopy.textContent = CONFIG.site.copyright || 'Copyright 2024';
+    console.log('✅ Footer copyright set');
   }
 
   populateSocialLinks();
 }
 
-// Populate social links from config
+// ============================================================
+// POPULATE SOCIAL LINKS
+// ============================================================
 function populateSocialLinks() {
-  const socialLinksContainer = document.querySelector('.social-links');
-  if (!socialLinksContainer || !CONFIG.social) return;
+  const socialContainer = document.querySelector('.social-links');
+  if (!socialContainer || !CONFIG.social) return;
+  if (socialContainer.querySelector('a')) return;
 
-  const social = CONFIG.social;
+  let socialHTML = '';
 
-  // Generate social links if container is empty
-  if (!socialLinksContainer.querySelector('a')) {
-    let socialHTML = '';
-
-    if (social.email) {
-      socialHTML += `
-        <a href="mailto:${social.email}"
-           class="rounded-pill dribble"
-           aria-label="Email: ${social.email}">
-          <i class="fa-regular fa-envelope fa-lg" style="color: #e97f1c;"></i>
-        </a>
-      `;
-    }
-
-    if (social.whatsapp) {
-      socialHTML += `
-        <a href="https://wa.me/${social.whatsapp}"
-           class="rounded-pill whatsapp"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="WhatsApp: +91 ${social.whatsapp}">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-      `;
-    }
-
-    if (social.linkedin) {
-      socialHTML += `
-        <a href="${social.linkedin}"
-           class="rounded-pill behance"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="LinkedIn Profile">
-          <i class="fa-brands fa-linkedin fa-lg" style="color: #74C0FC;"></i>
-        </a>
-      `;
-    }
-
-    if (social.instagram) {
-      socialHTML += `
-        <a href="${social.instagram}"
-           class="rounded-pill dribble"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Instagram Profile">
-          <i class="fa-brands fa-instagram fa-lg" style="color: #962fbf;"></i>
-        </a>
-      `;
-    }
-
-    socialLinksContainer.innerHTML = socialHTML;
-  } else {
-    // Update existing links
-    const emailLink = socialLinksContainer.querySelector('a[href^="mailto:"]');
-    if (emailLink && social.email) {
-      emailLink.href = `mailto:${social.email}`;
-      emailLink.setAttribute('aria-label', `Email: ${social.email}`);
-    }
-
-    const whatsappLink = socialLinksContainer.querySelector('a[href^="https://wa.me"]');
-    if (whatsappLink && social.whatsapp) {
-      whatsappLink.href = `https://wa.me/${social.whatsapp}`;
-      whatsappLink.setAttribute('aria-label', `WhatsApp: +91 ${social.whatsapp}`);
-    }
-
-    const linkedinLink = socialLinksContainer.querySelector('a[href*="linkedin"]');
-    if (linkedinLink && social.linkedin) {
-      linkedinLink.href = social.linkedin;
-      linkedinLink.setAttribute('aria-label', 'LinkedIn Profile');
-    }
-
-    const instagramLink = socialLinksContainer.querySelector('a[href*="instagram"]');
-    if (instagramLink && social.instagram) {
-      instagramLink.href = social.instagram;
-      instagramLink.setAttribute('aria-label', 'Instagram Profile');
-    }
+  if (CONFIG.social.email) {
+    socialHTML += `
+      <a href="mailto:${CONFIG.social.email}" class="rounded-pill dribble" aria-label="Email">
+        <i class="fa-regular fa-envelope fa-lg" style="color: #e97f1c;"></i>
+      </a>
+    `;
   }
+
+  if (CONFIG.social.whatsapp) {
+    socialHTML += `
+      <a href="https://wa.me/${CONFIG.social.whatsapp}" class="rounded-pill whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+      </a>
+    `;
+  }
+
+  if (CONFIG.social.linkedin) {
+    socialHTML += `
+      <a href="${CONFIG.social.linkedin}" class="rounded-pill behance" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin fa-lg" style="color: #74C0FC;"></i>
+      </a>
+    `;
+  }
+
+  if (CONFIG.social.instagram) {
+    socialHTML += `
+      <a href="${CONFIG.social.instagram}" class="rounded-pill dribble" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <i class="fa-brands fa-instagram fa-lg" style="color: #962fbf;"></i>
+      </a>
+    `;
+  }
+
+  socialContainer.innerHTML = socialHTML;
+  console.log('✅ Social links populated');
 }
 
-// Update form with config values
-function populateFormSection() {
-  const form = document.querySelector('.contact-left');
-  if (!form || !CONFIG.forms) return;
+// ============================================================
+// MAIN FUNCTION - POPULATE ALL CONTENT
+// ============================================================
+function populateAllContent() {
+  console.log('🔄 Starting to populate all content...');
 
-  // Update API key
-  const accessKeyInput = form.querySelector('input[name="access_key"]');
-  if (accessKeyInput && CONFIG.forms.web3formsKey) {
-    accessKeyInput.value = CONFIG.forms.web3formsKey;
-  }
-
-  // Update placeholders
-  const nameInput = form.querySelector('input[name="name"]');
-  if (nameInput && CONFIG.forms.placeholders) {
-    nameInput.placeholder = CONFIG.forms.placeholders.name || nameInput.placeholder;
-  }
-
-  const emailInput = form.querySelector('input[name="email"]');
-  if (emailInput && CONFIG.forms.placeholders) {
-    emailInput.placeholder = CONFIG.forms.placeholders.email || emailInput.placeholder;
-  }
-
-  const messageInput = form.querySelector('textarea[name="message"]');
-  if (messageInput && CONFIG.forms.placeholders) {
-    messageInput.placeholder = CONFIG.forms.placeholders.message || messageInput.placeholder;
-  }
-
-  // Update submit button text
-  const submitBtn = form.querySelector('button[type="submit"]');
-  if (submitBtn && CONFIG.forms.submitText) {
-    submitBtn.textContent = CONFIG.forms.submitText;
-  }
-}
-
-// Initialize app after config is loaded
-function initializeApp() {
-  // Set CSS variables based on config
   setCSSVariables();
-
-  // Populate all page content
   populateSiteMetadata();
   populateHomeSection();
   populateSkillsSection();
@@ -389,20 +407,23 @@ function initializeApp() {
   populateFormSection();
   populateFooter();
 
-  // Initialize all functionality
-  initializeSmoothScroll();
-  initializeScrollSpy();
-  initializeBackToTop();
-  initializeFilterButtons();
-  initializePopups();
-  initializeFormValidation();
-  initializeHoverEffects();
-  initializeAccessibility();
+  console.log('✅ All content populated successfully!');
+  console.log('Total config loaded:', CONFIG);
+
+  initializeConfigDrivenApp();
 }
 
-// Load config on page load
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', loadConfig);
-} else {
-  loadConfig();
+// Start loading config immediately
+console.log('🚀 Config loader starting...');
+function initializeConfigDrivenApp() {
+  window.__portfolioContentReady = true;
+
+  if (typeof window.initializeApp === 'function') {
+    window.initializeApp();
+    return;
+  }
+
+  window.dispatchEvent(new CustomEvent('portfolio:content-ready'));
 }
+
+loadConfig();

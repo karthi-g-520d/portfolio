@@ -3,6 +3,14 @@ function initializeSmoothScroll() {
   document.documentElement.style.scrollBehavior = 'smooth';
 }
 
+window.initializeApp = initializeApp;
+
+window.addEventListener('portfolio:content-ready', initializeApp);
+
+if (window.__portfolioContentReady) {
+  initializeApp();
+}
+
 // Scroll Spy - Highlight active navigation link
 function initializeScrollSpy() {
   const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
@@ -133,52 +141,14 @@ function initializeFilterButtons() {
 
 // Popup Modal Management
 function initializePopups() {
-  window.togglePopup = function(x) {
-    const popup = document.getElementById('popup-box' + x);
-    if (!popup) return;
-
-    const isActive = popup.classList.contains('active');
-
-    if (isActive) {
-      popup.classList.remove('active');
-      document.removeEventListener('keydown', handleEscapeKey);
-    } else {
-      popup.classList.add('active');
-      document.addEventListener('keydown', handleEscapeKey);
-      // Focus the close button for better a11y
-      const closeBtn = popup.querySelector('.close-btn');
-      if (closeBtn) {
-        setTimeout(() => closeBtn.focus(), 100);
-      }
-    }
-  };
-
-  // Handle Escape key to close popup
-  const handleEscapeKey = function(event) {
-    if (event.key === 'Escape') {
-      const activePopups = document.querySelectorAll('.popup.active');
-      activePopups.forEach(popup => {
-        popup.classList.remove('active');
-      });
-      document.removeEventListener('keydown', handleEscapeKey);
-    }
-  };
-
-  // Close popup when clicking overlay
-  const overlays = document.querySelectorAll('.popup .overlay');
-  overlays.forEach((overlay, index) => {
-    overlay.addEventListener('click', () => {
-      togglePopup(index + 1);
-    });
-  });
-
-  // Make close button keyboard accessible
+  // Popup open/close is handled by inline onclick hooks in generated project cards.
+  // Add keyboard support without adding duplicate click handlers.
   const closeButtons = document.querySelectorAll('.popup .close-btn');
-  closeButtons.forEach((btn, index) => {
-    btn.addEventListener('keypress', (e) => {
+  closeButtons.forEach(btn => {
+    btn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        togglePopup(index + 1);
+        btn.click();
       }
     });
   });
@@ -329,51 +299,25 @@ function initializeAccessibility() {
 
 // Fill UI with dynamic data from config
 function populateUIFromConfig() {
-  if (!CONFIG || !CONFIG.site) return;
-
-  // Update page title
-  if (CONFIG.site.title) {
-    document.title = CONFIG.site.title;
-  }
-
-  // Update footer copyright
-  const footerCopyright = document.querySelector('footer p');
-  if (footerCopyright && CONFIG.site.copyright) {
-    footerCopyright.textContent = CONFIG.site.copyright;
-  }
-
-  // Update social links
-  populateSocialLinks();
-
-  // Update projects (if using dynamic rendering)
-  // populateProjects();
-
-  // Update education (if using dynamic rendering)
-  // populateEducation();
+  // Config already populated by config-loader.js
+  // This function left for backward compatibility
 }
 
 // Populate social links from config
 function populateSocialLinks() {
-  const social = CONFIG.social || {};
-
-  // Email link
-  const emailBtn = document.querySelector('.social-links button[href=""]');
-  if (emailBtn && social.email) {
-    emailBtn.setAttribute('onclick', `document.location.href='mailto:${social.email}'`);
-  }
-
-  // Other social links are already set in HTML
+  // Already handled by config-loader.js
 }
 
 // Export functions for global access
 window.togglePopup = window.togglePopup || function() {};
 
-// Initialize everything
+// Initialize everything (called by config-loader after content population)
 function initializeApp() {
-  // Set CSS variables based on config
-  setCSSVariables();
+  if (window.__portfolioAppInitialized) return;
+  window.__portfolioAppInitialized = true;
+  console.log('🔄 Initializing app functionality...');
 
-  // Initialize all functionality
+  // Initialize all UI functionality (content already populated by config-loader)
   initializeSmoothScroll();
   initializeScrollSpy();
   initializeBackToTop();
@@ -382,5 +326,6 @@ function initializeApp() {
   initializeFormValidation();
   initializeHoverEffects();
   initializeAccessibility();
-  populateUIFromConfig();
+
+  console.log('✅ App initialized successfully!');
 }

@@ -149,32 +149,36 @@ body.keyboard-nav *:focus-visible {
 
 .link {
     text-decoration: none;
-    font-size: 1.2rem;
-    color: var(--color-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(63, 57, 109, 0.25);
+    border-radius: 999px;
+    background: #fff;
+    min-height: 40px;
+    padding: 0 18px;
+    transition: all 0.25s ease;
+    cursor: pointer;
 }
 
 .link::after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    transform: scaleX(0);
-    height: 2px;
-    bottom: 0;
-    left: 0;
-    top: 20px;
-    background-color: var(--color-accent);
-    transform-origin: bottom right;
-    transition: transform 0.25s ease-out;
+    content: none;
 }
 
 .link:hover {
-    color: var(--color-accent);
+    color: #fff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
 }
 
-.link:hover::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
+.link:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
 }
 
 /* Adding animation to home section image  */
@@ -225,7 +229,9 @@ body.keyboard-nav *:focus-visible {
     border: 2px solid #ffffff;
     box-shadow: 1px 1px 10px rgba(255, 255, 255, 0.363);
     border-radius: 10px;
-    max-width: 30%;
+    flex: 1;
+    min-width: 45%;
+    max-width: 48%;
     background-color: rgba(81, 61, 157, 0.83);
     padding: 20px;
     display: flex;
@@ -244,8 +250,10 @@ body.keyboard-nav *:focus-visible {
     display: flex;
     flex-direction: row;
     gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 10px;
 }
 
 .skill {
@@ -254,9 +262,10 @@ body.keyboard-nav *:focus-visible {
     justify-content: center;
     align-items: center;
     padding-top: 15px;
-    width: 90px;
+    width: 80px;
     height: 100%;
-    min-height: 90px;
+    min-height: 80px;
+    flex-shrink: 0;
     border: 1px solid white;
     border-radius: 10px;
     transition: all 0.3s ease;
@@ -323,20 +332,69 @@ body.keyboard-nav *:focus-visible {
 }
 
 .post .card {
-    border: none;
-    transition: all 0.3s ease;
+    border: 1px solid rgba(63, 57, 109, 0.16);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     height: 100%;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(25, 25, 35, 0.08);
 }
 
 .post .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-6px);
+    border-color: rgba(63, 57, 109, 0.32);
+    box-shadow: 0 14px 30px rgba(25, 25, 35, 0.16);
+}
+
+/* Keep project cards stable while any modal popup is open */
+body.modal-open .post .card:hover {
+    transform: none;
+    box-shadow: 0 4px 16px rgba(25, 25, 35, 0.08);
+}
+
+body.modal-open {
+    overflow: hidden;
 }
 
 .post {
     opacity: 1;
     transition: opacity 0.3s ease, visibility 0.3s ease;
     visibility: visible;
+}
+
+.post .card-img-top {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(63, 57, 109, 0.12);
+    background: #f6f7fb;
+}
+
+.post .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 16px 20px;
+}
+
+.post .card-title {
+    color: var(--color-primary);
+    font-size: 1.55rem;
+    margin-bottom: 2px;
+}
+
+.post .card-body .badge {
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    margin: 0 4px 6px 0;
+    background: rgba(63, 57, 109, 0.11) !important;
+    color: var(--color-primary);
+    border: 1px solid rgba(63, 57, 109, 0.18);
 }
 
 .post.hidden {
@@ -914,6 +972,7 @@ footer .link-group a:focus-visible {
     .skill-box {
         min-width: 70%;
         max-width: 90%;
+        flex: unset;
     }
 
     .skill-left,
@@ -921,6 +980,7 @@ footer .link-group a:focus-visible {
         flex-wrap: wrap;
         align-items: center;
         justify-content: center;
+        overflow-x: visible;
     }
 
     /* Back to Top Button */
@@ -1141,4 +1201,3 @@ footer .link-group a:focus-visible {
         margin: 5px 3px !important;
     }
 }
-

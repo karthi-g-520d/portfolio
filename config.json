@@ -4,7 +4,7 @@
     "name": "Karthi G",
     "profession": "UI Developer",
     "description": "A skilled UI Developer with strong problem-solving and programming abilities. Passionate about staying updated with the latest frontend technologies.",
-    "copyright": "Copyright 2024 Portfolio | All Rights Reserved"
+    "copyright": "Copyright 2026 Portfolio | All Rights Reserved"
   },
   "colors": {
     "primary": "#3f396d",
@@ -216,15 +216,10 @@
   ],
   "skills": [
     {
-      "category": "Frontend",
+      "category": "Core",
       "items": [
-        { "name": "React", "image": "images/skills/s9.png" },
-        { "name": "Python", "image": "images/skills/s4.png" }
-      ]
-    },
-    {
-      "category": "Others",
-      "items": [
+                { "name": "React", "image": "images/skills/s9.png" },
+        { "name": "Python", "image": "images/skills/s4.png" },
         { "name": "Git Hub", "image": "images/skills/s6.png" },
         { "name": "SAP", "image": "images/skills/s8.png" },
         { "name": "My SQL", "image": "images/skills/s5.png" },
