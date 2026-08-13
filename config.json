@@ -2,36 +2,48 @@
   "site": {
     "title": "Karthi_G - Portfolio",
     "name": "Karthi G",
-    "profession": "UI Developer",
-    "description": "A skilled UI Developer with strong problem-solving and programming abilities. Passionate about staying updated with the latest frontend technologies.",
+    "profession": "Software Engineer",
+    "description": "I'm a software engineer with around 1 years and 6 months of experience in the IT industry, evolving from UI developer to full stack, with a focus on backend systems. I take ownership of features end-to-end, starting from understanding the business problem, analyzing existing systems, tracing data flows, and documenting solutions before implementing scalable code. I enjoy solving root problems, not surface symptoms, and building features that make systems easier to understand, maintain, and scale. My work blends careful system analysis, collaborative design, and practical implementation, with a steady focus on long-term value.",
     "copyright": "Copyright 2026 Portfolio | All Rights Reserved"
   },
   "colors": {
     "primary": "#3f396d",
-    "secondary": "#fca61f",
-    "accent": "#6f34fe",
+    "secondary": "#c98a3e",
+    "accent": "#5b4b93",
     "dark": "#211e39",
-    "lightPurple": "#2c1a35",
+    "surfaceDark": "#332d5c",
+    "cardDark": "#453e7a",
     "white": "#fff",
     "darkGray": "#333",
     "mediumGray": "#666",
     "lightGray": "#6c757d",
     "placeholderGray": "#a9a9a9",
     "borderGray": "#504A6F",
-    "lightBg": "#f2f2ff",
-    "skillBg": "#513d9dd4",
-    "skillBorder": "#ffffff",
-    "educationBg": "#EEF7FF",
-    "educationCardBg": "#e7e9ea",
-    "contactGradient": "#ffdad5",
-    "contactGradient2": "#fff7f9",
-    "formBorderFocus": "#ff994f",
-    "lightPink": "#ff7e5f",
-    "lightRed": "#fa6d86",
+    "lightBg": "#f4f3fa",
+    "lightBg2": "#ffffff",
+    "cardLight": "#eeecf6",
+    "skillBorder": "rgba(255,255,255,0.18)",
     "instagramPurple": "#962fbf",
     "linkedinBlue": "#74C0FC",
     "whatsappGreen": "#25D366",
-    "errorRed": "#f33a7e"
+    "errorRed": "#c1445e"
+  },
+  "glass": {
+    "blur": "16px",
+    "bg": "rgba(255, 255, 255, 0.55)",
+    "bgStrong": "rgba(255, 255, 255, 0.72)",
+    "border": "rgba(255, 255, 255, 0.85)",
+    "edge": "rgba(63, 57, 109, 0.12)",
+    "sheen": "rgba(255, 255, 255, 0.55)",
+    "textMuted": "#5b5675",
+    "darkBlur": "18px",
+    "darkBg": "rgba(255, 255, 255, 0.07)",
+    "darkBgStrong": "rgba(255, 255, 255, 0.13)",
+    "darkBorder": "rgba(255, 255, 255, 0.16)",
+    "darkEdge": "rgba(0, 0, 0, 0.25)",
+    "darkSheen": "rgba(255, 255, 255, 0.16)",
+    "darkText": "#f3f2f9",
+    "darkTextMuted": "rgba(243, 242, 249, 0.72)"
   },
   "fonts": {
     "family": "Josefin Sans",
@@ -56,8 +68,7 @@
     "duration": {
       "fast": "0.2s",
       "normal": "0.3s",
-      "slow": "1s",
-      "aos": "1000ms"
+      "slow": "1s"
     },
     "easing": "ease-in-out",
     "hover": {
@@ -112,11 +123,6 @@
       "buttonPadding": "15px 30px",
       "borderRadius": "50px",
       "modalBorderRadius": "20px"
-    },
-    "education": {
-      "boxWidth": "60%",
-      "mobileBoxWidth": "70%",
-      "borderRadius": "10px"
     }
   },
   "forms": {
@@ -188,30 +194,36 @@
       }
     }
   ],
-  "education": [
+  "experience": [
     {
       "id": 1,
-      "institution": "PSNA College Of Engineering and Technology, Dindigul",
-      "degree": "Bachelor of Engineering in Mechanical Engineering",
-      "period": "2020-2024",
-      "grade": "8.31 CGPA",
-      "description": "As a Mechanical Engineering graduate, I possess strong problem-solving and precision skills. Combining this foundation with my passion for technology, I am venturing into IT. My college experience has equipped me to bridge the worlds of engineering and IT, applying efficiency and innovation to both realms, making me a versatile professional."
+      "title": "End-to-End Execution Lineage & Correlation Tracing (Discovery → Resolution)",
+      "problem": "The frontend sent a correlation ID with every request, but there was no way to actually confirm a request could be traced through the backend — and when runs failed, engineers had to manually piece together scattered logs to figure out what happened.",
+      "solution": "First, systematically mapped every backend entry point (HTTP, queue, timer, database triggers) to see how execution context flows through the system — and found the correlation ID was being silently dropped at a backend boundary, meaning true end-to-end tracing didn't exist. Followed this up by analyzing real execution logs from a production run to reconstruct the full pipeline (report generation → delivery), diagnosing a race condition causing retries, and building a lineage view that visualizes the entire run as a traceable flow.",
+      "highlightLabel": "Architectural contribution",
+      "highlight": "Defined how execution context should be created and passed across service boundaries, and designed the rules for turning raw, unstructured logs into a coherent process graph — the foundation for a standardized lifecycle logging framework."
     },
     {
       "id": 2,
-      "institution": "Syed Ammal Matriculation Boys Hr SEC School, Ramanathapuram",
-      "degree": "HSC-Computer Science",
-      "period": "2019-2020",
-      "grade": "82.3 %",
-      "description": "I've embraced a dynamic journey. My studies have fostered critical thinking and problem solving. Through my dedication and adaptability, I've honed essential skills that transcend disciplines, preparing me for future challenges and opportunities."
+      "title": "Reusable Card Component Consolidation",
+      "problem": "The UI had four different, duplicated versions of \"card\" components built separately over time, making the app harder to maintain and inconsistent to update.",
+      "solution": "Audited all card usage across the app, then designed a single shared, flexible component that could support all four use cases through configuration instead of duplication.",
+      "highlightLabel": "Outcome",
+      "highlight": "Migrated 20+ existing usages with zero visual or behavioral changes for users."
     },
     {
       "id": 3,
-      "institution": "ST Antonys Matriculation School, Tiruchirappalli",
-      "degree": "SSLC-X-STD",
-      "period": "2017-2018",
-      "grade": "77.4 %",
-      "description": "I embarked on my educational journey with enthusiasm. This pivotal year instilled a strong foundation in essential subjects and time management. I'd an opportunity to play in district level football team. It was a crucial step towards my academic and personal development."
+      "title": "Embeddable Interactive Reports (Project 360)",
+      "problem": "A rich, interactive reporting experience existed but was tightly locked to its own page — it couldn't be reused elsewhere in the product, including a new dashboard that needed it.",
+      "solution": "Re-architected the experience to be embeddable rather than route-dependent, so it could be dropped into a new context without rebuilding it.",
+      "highlightLabel": "Outcome",
+      "highlight": "Delivered as a new tab inside the Project 360 dashboard, fully tested (190 tests passing)."
+    },
+    {
+      "id": 4,
+      "title": "Process Lifecycle Timeline (Lineage View)",
+      "problem": "For any document going through the system, there was no way to see its full journey — what stages it passed through, what stage it's in now, and how long each step took.",
+      "solution": "Built a lineage screen that visualizes a document's entire lifecycle as a sequential timeline, converting raw backend logs into a human-readable process story anyone could check — not just someone who could read logs."
     }
   ],
   "skills": [
@@ -229,11 +241,7 @@
     }
   ],
   "scrollspy": {
-    "offset": 100
-  },
-  "aos": {
-    "duration": 1000,
-    "offset": 50
+    "offset": 150
   },
   "accessibility": {
     "focusOutlineWidth": "2px",

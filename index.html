@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Karthi G - UI Developer specializing in React, HTML, CSS, JavaScript. View my projects and skills." />
+    <meta name="description" content="Portfolio of Karthi G - Software Engineer specializing in full-stack and backend systems engineering. View my experience and projects." />
     <title>Karthi_G - Portfolio</title>
 
     <!-- bootstrap css cdn link  -->
@@ -15,8 +15,11 @@
       crossorigin="anonymous"
     />
 
-    <!-- custom css file -->
-    <link rel="stylesheet" href="css/style.css" />
+    <!-- custom css files -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
 
     <!-- google font link -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,30 +29,24 @@
       rel="stylesheet"
     />
 
-    <!-- bootstrap icon cdn link  -->
+    <!-- bootstrap icon cdn link (also covers email/linkedin/instagram/whatsapp icons) -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css"
     />
-
-    <!-- for adding animation to website we have use AOS library 
-    AOS Library css file cdn link -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-
-    <!-- jquery cdn link  -->
-    <!-- Removed: Using vanilla JavaScript instead -->
-
-
-    <!---font awesome-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
-     integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" 
-     crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
   <body>
+    <noscript>
+      <style>body { opacity: 1 !important; }</style>
+      <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
+        This portfolio needs JavaScript enabled to load its content. You can reach me at
+        <a href="mailto:karthiknight30@gmail.com">karthiknight30@gmail.com</a>.
+      </div>
+    </noscript>
     <!-- navbar starts -->
     <nav
       id="navbar-top"
-      class="navbar navbar-expand-lg navbar-light bg-white sticky-top"
+      class="navbar navbar-expand-lg navbar-light sticky-top"
     >
       <div class="container-fluid px-5">
         <a class="navbar-brand fw-bold fs-2" href="#home">Portfolio</a>
@@ -76,10 +73,7 @@
               <a class="nav-link" href="#portfolio">Projects</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#testimonial">Visionary</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#blog">Education</a>
+              <a class="nav-link" href="#experience">Experience</a>
             </li>
             <li class="nav-item">
               <a class="nav-link mobile-cont" href="#contact">contact</a>
@@ -95,8 +89,7 @@
     <section class="home pt-5 pb-5" id="home">
       <div class="container">
       <div class="row justify-content-evenly align-middle">
-        <!-- here data-aos is used for adding aos animation  -->
-        <div class="col-10 col-md-6 text-center text-md-start" data-aos="slide-right">
+        <div class="col-10 col-md-6 text-center text-md-start" data-reveal="left">
           <h2 class="home-title">
             Hello! I Am <br /><span class="c-orange">Your Name</span>
           </h2>
@@ -111,10 +104,10 @@
             View Resume
           </a>
         </div>
-        <div class="col-10 col-md-4 d-none d-md-block">
+        <div class="col-10 col-md-4 d-none d-md-block" data-reveal="right">
           <img src="images/banner-01.webp"
                class="img-fluid"
-               alt="Karthi G - UI Developer Profile Banner with animated illustration"
+               alt="Karthi G - Software Engineer Profile Banner with animated illustration"
                loading="lazy" />
         </div>
       </div>
@@ -148,44 +141,25 @@
     </section>
     <!-- project section ends here -->
 
-    <!-- testimonial section starts  -->
-    <section class="testimonial mt-5 pt-5" id="testimonial">
-      <div class="vision-head">
-        <h3>Visionary</h3>
-        <h5>Launching My Career: A Fresh Perspective on Front-End Engineering</h5>
-      </div>
-      <div class="vision-body">
-        <div class="vision-box-1">
-          <h6>Personalisation:</h6>
-          <small>A glimpse on my individuality.</small>
-          <p>I am a dedicated tech enthusiast with a keen interest in both hardware and software,
-             crafting engaging web developments and exploring cutting-edge tools. Programming excites me
-              as I tackle challenges, create solutions, and continually learn. My passion drives me to innovate,
-               adapt, and stay at the forefront of technology.</p>
-        </div>
-        <div class="vision-box-2">
-          <h6>Reason To Hire Me:</h6>
-          <small>What sets me apart.</small>
-          <p>As an aspiring frontend developer, I bring a fresh perspective and a passion for crafting seamless,
-             user-centric web experiences. My unconventional thinking and meticulous problem analysis ensure
-              innovative and effective solutions. I aim to contribute to your organization’s digital journey,
-               exploring new opportunities together and driving meaningful innovations.</p>
-        </div>
-      </div>
-    </section>
-    <!-- testimonial ends here -->
+    <!-- Project detail modals live here, NOT inside .card. A card's hover
+         transform makes it a CSS containing block for any position:fixed
+         descendant, and .card also has overflow:hidden — together that
+         traps a nested fixed-position modal inside the card's small box
+         instead of centering it over the full viewport. Keeping modals as
+         direct body-level siblings avoids that entirely. -->
+    <div id="project-popups"></div>
 
-    <!-- blog section starts -->
-    <section class="blog mt-5 pb-5" id="blog">
-      <div class="edu-head">
-        <h3>Education</h3>
-        <h5>Learning is about growing beyond who you were yesterday</h5>
+    <!-- experience section starts -->
+    <section class="experience mt-5 pt-5 pb-5" id="experience">
+      <div class="heading text-center pt-5">
+        <small>Selected Work</small>
+        <h3>Experience</h3>
       </div>
-      <div class="edu">
+      <div class="experience-grid container">
         <!-- Populated from config.json -->
       </div>
     </section>
-    <!-- blog section ends here -->
+    <!-- experience section ends here -->
 
     <!-- contact section starts -->
      <section id="contact">
@@ -229,31 +203,20 @@
     </button>
 
     <footer class="text-center text-muted py-4" role="contentinfo">
-      <h3 class="text-white pt-4" data-aos="fade-up" aria-label="Portfolio Footer">Your Name</h3>
-      <nav class="link-group mt-5" data-aos="fade-up" aria-label="Footer Navigation">
+      <h3 class="text-white pt-4" data-reveal aria-label="Portfolio Footer">Your Name</h3>
+      <nav class="link-group mt-5" data-reveal aria-label="Footer Navigation">
         <a href="#home">Home</a>
         <div class="vr"></div>
         <a href="#skills">Skills</a>
         <div class="vr"></div>
         <a href="#portfolio">Projects</a>
         <div class="vr"></div>
-        <a href="#blog">Education</a>
+        <a href="#experience">Experience</a>
         <div class="vr"></div>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="social-links mt-5" data-aos="fade-up">
-        <a href="mailto:karthiknight30@gmail.com" class="rounded-pill dribble" aria-label="Email">
-          <i class="fa-regular fa-envelope fa-lg" style="color: #e97f1c;"></i>
-        </a>
-        <a href="https://wa.me/8807884016" class="rounded-pill whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/karthi-g-520d/" class="rounded-pill behance" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin fa-lg" style="color: #74C0FC;"></i>
-        </a>
-        <a href="https://www.instagram.com/knight.karthi?utm_source=qr/" class="rounded-pill dribble" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <i class="fa-brands fa-instagram fa-lg" style="color: #962fbf;"></i>
-        </a>
+      <div class="social-links mt-5" data-reveal>
+        <!-- Populated from config.json -->
       </div>
       <hr class="text-muted my-4" />
 
@@ -271,16 +234,9 @@
       crossorigin="anonymous"
     ></script>
 
-    <!-- AOS library javascript link  -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      // initializing AOS library
-      AOS.init({
-        duration: 1000,
-        offset: 50,
-      });
-    </script>
-    <!-- custom js file linking -->
-    <script src="js/script.js"></script>
+    <!-- scroll-reveal animations -->
+    <script src="js/animations.js"></script>
+    <!-- interactive behavior (scrollspy, filters, popups, form validation) -->
+    <script src="js/main.js"></script>
   </body>
 </html>

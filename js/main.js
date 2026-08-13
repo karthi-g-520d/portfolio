@@ -1,7 +1,8 @@
-// Smooth Scroll Behavior
-function initializeSmoothScroll() {
-  document.documentElement.style.scrollBehavior = 'smooth';
-}
+// ============================================================
+// MAIN - interactive behavior (scrollspy, filters, popups, form
+// validation, accessibility). Content is already populated by
+// config-loader.js by the time initializeApp() runs.
+// ============================================================
 
 window.initializeApp = initializeApp;
 
@@ -11,51 +12,73 @@ if (window.__portfolioContentReady) {
   initializeApp();
 }
 
-// Scroll Spy - Highlight active navigation link
-function initializeScrollSpy() {
+// ------------------------------------------------------------
+// Scroll effects: active nav link, back-to-top visibility, and the
+// navbar's frosted "scrolled" state. All three share ONE rAF-throttled
+// listener — with backdrop-filter in play, scroll repaints are costly
+// enough that firing several unthrottled handlers per event is wasteful.
+// ------------------------------------------------------------
+function initializeScrollEffects() {
+  const navbar = document.getElementById('navbar-top');
   const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
   const sections = document.querySelectorAll('section[id]');
+  const btnBackToTop = document.getElementById('btn-back-to-top');
 
-  function updateActiveLink() {
+  const scrollOffset = (typeof CONFIG !== 'undefined' && CONFIG.scrollspy && CONFIG.scrollspy.offset) || 150;
+
+  function updateActiveLink(scrollY) {
     let current = '';
 
     sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-
-      if (window.scrollY >= sectionTop - 150) {
+      if (scrollY >= section.offsetTop - scrollOffset) {
         current = section.getAttribute('id');
       }
     });
 
     navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === '#' + current) {
-        link.classList.add('active');
-      }
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
     });
+  }
 
-    // Close mobile menu when clicking a link
-    const navbarCollapse = document.querySelector('.navbar-collapse');
-    if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-      const hasClickedLink = Array.from(navLinks).some(link => link.classList.contains('active'));
-      if (hasClickedLink) {
-        // Don't auto-close, let user close it
-      }
+  function update() {
+    const scrollY = window.scrollY;
+
+    updateActiveLink(scrollY);
+
+    if (btnBackToTop) {
+      btnBackToTop.classList.toggle('is-visible', scrollY > 200);
+    }
+
+    if (navbar) {
+      navbar.classList.toggle('is-scrolled', scrollY > 20);
     }
   }
 
-  window.addEventListener('scroll', updateActiveLink);
-  updateActiveLink(); // Call on load
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      update();
+      ticking = false;
+    });
+  }, { passive: true });
 
-  // Add click handlers for navigation links
+  update(); // Set initial state on load
+
+  if (btnBackToTop) {
+    btnBackToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Smooth-scroll for in-page nav links
   navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
       if (href.startsWith('#')) {
         e.preventDefault();
-        const targetId = href.substring(1);
-        const targetSection = document.getElementById(targetId);
+        const targetSection = document.getElementById(href.substring(1));
         if (targetSection) {
           targetSection.scrollIntoView({ behavior: 'smooth' });
         }
@@ -63,38 +86,14 @@ function initializeScrollSpy() {
     });
   });
 
-  // Add click handler for buttons with data-scroll-to
-  const scrollButtons = document.querySelectorAll('[data-scroll-to]');
-  scrollButtons.forEach(btn => {
+  // Buttons that scroll to a section via data-scroll-to
+  document.querySelectorAll('[data-scroll-to]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const targetId = btn.getAttribute('data-scroll-to');
-      const targetSection = document.getElementById(targetId);
+      const targetSection = document.getElementById(btn.getAttribute('data-scroll-to'));
       if (targetSection) {
         targetSection.scrollIntoView({ behavior: 'smooth' });
       }
-    });
-  });
-}
-
-// Back to Top Button
-function initializeBackToTop() {
-  const btnBackToTop = document.getElementById('btn-back-to-top');
-
-  if (!btnBackToTop) return;
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      btnBackToTop.style.display = 'block';
-    } else {
-      btnBackToTop.style.display = 'none';
-    }
-  });
-
-  btnBackToTop.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
     });
   });
 }
@@ -114,21 +113,8 @@ function initializeFilterButtons() {
 
       // Filter posts
       posts.forEach(post => {
-        post.style.display = 'none';
-        post.style.opacity = '0';
-        post.style.pointerEvents = 'none';
-
-        // Trigger reflow to enable transition
-        void post.offsetWidth;
-
-        if (filterValue === 'all' || post.classList.contains(filterValue)) {
-          post.style.display = 'block';
-          post.style.pointerEvents = 'auto';
-          setTimeout(() => {
-            post.style.opacity = '1';
-            post.style.transition = 'opacity 0.3s ease-in-out';
-          }, 50);
-        }
+        const shouldShow = filterValue === 'all' || post.classList.contains(filterValue);
+        post.classList.toggle('hidden', !shouldShow);
       });
     });
   });
@@ -239,25 +225,6 @@ function isValidEmail(email) {
   return emailRegex.test(email);
 }
 
-// Hover Effects Initialization
-function initializeHoverEffects() {
-  const skillElements = document.querySelectorAll('.skill');
-
-  skillElements.forEach(skill => {
-    skill.addEventListener('mouseenter', function() {
-      this.style.transform = 'translateY(-5px)';
-      this.style.boxShadow = '0 4px 12px rgba(111, 52, 254, 0.3)';
-      this.style.backgroundColor = 'rgba(111, 52, 254, 0.1)';
-    });
-
-    skill.addEventListener('mouseleave', function() {
-      this.style.transform = 'translateY(0)';
-      this.style.boxShadow = 'none';
-      this.style.backgroundColor = '';
-    });
-  });
-}
-
 // Accessibility Enhancements
 function initializeAccessibility() {
   // Add keyboard navigation to filter buttons
@@ -297,34 +264,16 @@ function initializeAccessibility() {
   });
 }
 
-// Fill UI with dynamic data from config
-function populateUIFromConfig() {
-  // Config already populated by config-loader.js
-  // This function left for backward compatibility
-}
-
-// Populate social links from config
-function populateSocialLinks() {
-  // Already handled by config-loader.js
-}
-
-// Export functions for global access
-window.togglePopup = window.togglePopup || function() {};
-
 // Initialize everything (called by config-loader after content population)
 function initializeApp() {
   if (window.__portfolioAppInitialized) return;
   window.__portfolioAppInitialized = true;
   console.log('🔄 Initializing app functionality...');
 
-  // Initialize all UI functionality (content already populated by config-loader)
-  initializeSmoothScroll();
-  initializeScrollSpy();
-  initializeBackToTop();
+  initializeScrollEffects();
   initializeFilterButtons();
   initializePopups();
   initializeFormValidation();
-  initializeHoverEffects();
   initializeAccessibility();
 
   console.log('✅ App initialized successfully!');

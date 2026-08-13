@@ -1,5 +1,7 @@
 // ============================================================
-// CONFIG LOADER - Loads configuration from config.json
+// CONFIG LOADER - Loads configuration from config.json and
+// populates the DOM. This is the single source of truth for
+// turning config.json into rendered HTML.
 // ============================================================
 
 let CONFIG = {};
@@ -14,7 +16,6 @@ async function loadConfig() {
     CONFIG = await response.json();
     console.log('✅ Config loaded successfully:', CONFIG);
 
-    // Wait for DOM to be ready
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', populateAllContent);
     } else {
@@ -22,23 +23,26 @@ async function loadConfig() {
     }
   } catch (error) {
     console.error('❌ Error loading config:', error);
+    showConfigErrorBanner();
   }
 }
 
-// Get value from config with dot notation
-function getConfigValue(path, defaultValue = '') {
-  const keys = path.split('.');
-  let value = CONFIG;
-
-  for (let k of keys) {
-    if (value && typeof value === 'object') {
-      value = value[k];
-    } else {
-      return defaultValue;
-    }
+// Show a visible banner (not just a console error) when config.json
+// can't be loaded, e.g. opened via file:// or the file is missing.
+function showConfigErrorBanner() {
+  let banner = document.querySelector('.config-error-banner');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.className = 'config-error-banner';
+    banner.setAttribute('role', 'alert');
+    document.body.prepend(banner);
   }
+  banner.textContent = 'Could not load site content (config.json). If you opened this file directly, please serve it with a local web server instead.';
+  banner.classList.add('active');
 
-  return value || defaultValue;
+  // Reveal the page shell even though content population failed,
+  // so the static fallback text is at least visible instead of hidden.
+  document.body.classList.add('content-ready');
 }
 
 // ============================================================
@@ -87,6 +91,8 @@ function setCSSVariables() {
   const root = document.documentElement;
   const colors = CONFIG.colors || {};
   const spacing = CONFIG.spacing || {};
+  const animations = CONFIG.animations || {};
+  const glass = CONFIG.glass || {};
 
   Object.entries(colors).forEach(([key, value]) => {
     root.style.setProperty(`--color-${key}`, value);
@@ -95,6 +101,28 @@ function setCSSVariables() {
   Object.entries(spacing).forEach(([key, value]) => {
     root.style.setProperty(`--spacing-${key}`, value);
   });
+
+  // Glass tokens. Light-mode keys map to --glass-*; the dark* keys map to
+  // --glass-dark-* which layout.css re-binds inside dark sections.
+  // camelCase config keys become kebab-case custom properties, so
+  // `bgStrong` -> --glass-bg-strong and `darkBgStrong` -> --glass-dark-bg-strong.
+  const camelToKebab = str => str.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+
+  Object.entries(glass).forEach(([key, value]) => {
+    const name = key.startsWith('dark')
+      ? `--glass-dark-${camelToKebab(key.slice(4))}`
+      : `--glass-${camelToKebab(key)}`;
+    root.style.setProperty(name, value);
+  });
+
+  if (animations.duration) {
+    if (animations.duration.fast) root.style.setProperty('--duration-fast', animations.duration.fast);
+    if (animations.duration.normal) root.style.setProperty('--duration-normal', animations.duration.normal);
+    if (animations.duration.slow) root.style.setProperty('--duration-slow', animations.duration.slow);
+  }
+  if (animations.easing) {
+    root.style.setProperty('--easing', animations.easing);
+  }
 
   console.log('✅ CSS Variables set');
 }
@@ -154,6 +182,8 @@ function populateSkillsSection() {
   CONFIG.skills.forEach((skillCategory, index) => {
     const skillBox = document.createElement('div');
     skillBox.className = 'skill-box';
+    skillBox.setAttribute('data-reveal', index === 0 ? 'left' : 'right');
+    skillBox.style.setProperty('--reveal-delay', `${index * 100}ms`);
 
     // Determine if this is left or right box for proper CSS styling
     const containerClass = index === 0 ? 'skill-left' : 'skill-right';
@@ -183,10 +213,12 @@ function populateSkillsSection() {
 function populateProjectsSection() {
   const filterContainer = document.getElementById('myBtnContainer');
   const portfolioBody = document.querySelector('.portfolio-body');
+  const popupContainer = document.getElementById('project-popups');
 
   if (!portfolioBody || !CONFIG.projects) return;
 
   portfolioBody.innerHTML = '';
+  if (popupContainer) popupContainer.innerHTML = '';
 
   // Generate filter buttons
   if (filterContainer) {
@@ -216,7 +248,8 @@ function populateProjectsSection() {
 
     const projectCard = document.createElement('div');
     projectCard.className = `post col-md-4 ${project.category} all col-10 mt-3 mt-md-0`;
-    projectCard.setAttribute('data-aos', 'fade-up');
+    projectCard.setAttribute('data-reveal', '');
+    projectCard.style.setProperty('--reveal-delay', `${(index % 2) * 120}ms`);
 
     let featuresHTML = '';
     if (project.features && Array.isArray(project.features)) {
@@ -239,20 +272,6 @@ function populateProjectsSection() {
           <h4 class="card-title">${project.title}</h4>
           ${tagsHTML}<br />
           <div>
-            <div class="popup" id="popup-box${index + 1}">
-              <div class="overlay" onclick="togglePopup(${index + 1})" aria-label="Close project details"></div>
-              <div class="content" role="dialog" aria-labelledby="popup-title-${index + 1}" aria-modal="true">
-                <button class="close-btn" onclick="togglePopup(${index + 1})" aria-label="Close">&times;</button>
-                <h2 id="popup-title-${index + 1}">${project.title}</h2>
-                <img src="${project.image}" alt="${project.title}" loading="lazy">
-                <p>${project.description}</p>
-                ${project.features ? '<h4>Features:</h4><ul>' + featuresHTML + '</ul>' : ''}
-                <div class="button">
-                  <a href="${project.links.live}" class="btn" target="_blank" rel="noopener noreferrer">Live</a>
-                  <a href="${project.links.source}" class="btn" target="_blank" rel="noopener noreferrer">Source</a>
-                </div>
-              </div>
-            </div>
             <button onclick="togglePopup(${index + 1})" class="link">More..</button>
           </div>
         </div>
@@ -262,37 +281,71 @@ function populateProjectsSection() {
     projectCard.innerHTML = projectHTML;
     currentRow.appendChild(projectCard);
     itemCount++;
+
+    // Modal lives outside the card (see index.html #project-popups) so a
+    // card's hover transform/overflow can never clip or trap it.
+    if (popupContainer) {
+      popupContainer.insertAdjacentHTML('beforeend', `
+        <div class="popup" id="popup-box${index + 1}">
+          <div class="overlay" onclick="togglePopup(${index + 1})" aria-label="Close project details"></div>
+          <div class="content" role="dialog" aria-labelledby="popup-title-${index + 1}" aria-modal="true">
+            <button class="close-btn" onclick="togglePopup(${index + 1})" aria-label="Close">&times;</button>
+            <h2 id="popup-title-${index + 1}">${project.title}</h2>
+            <img src="${project.image}" alt="${project.title}" loading="lazy">
+            <p>${project.description}</p>
+            ${project.features ? '<h4>Features:</h4><ul>' + featuresHTML + '</ul>' : ''}
+            <div class="button">
+              <a href="${project.links.live}" class="btn" target="_blank" rel="noopener noreferrer">Live</a>
+              <a href="${project.links.source}" class="btn" target="_blank" rel="noopener noreferrer">Source</a>
+            </div>
+          </div>
+        </div>
+      `);
+    }
   });
 
   console.log('✅ Projects section populated');
 }
 
 // ============================================================
-// POPULATE EDUCATION SECTION
+// POPULATE EXPERIENCE SECTION
 // ============================================================
-function populateEducationSection() {
-  const eduSection = document.querySelector('.edu');
-  if (!eduSection || !CONFIG.education) return;
+function populateExperienceSection() {
+  const grid = document.querySelector('.experience-grid');
+  if (!grid || !CONFIG.experience) return;
 
-  eduSection.innerHTML = '';
+  grid.innerHTML = '';
 
-  CONFIG.education.forEach(edu => {
-    const eduBox = document.createElement('div');
-    eduBox.className = 'edu-box';
+  CONFIG.experience.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'experience-card';
+    card.setAttribute('data-reveal', '');
+    card.style.setProperty('--reveal-delay', `${(index % 2) * 100}ms`);
 
-    const eduHTML = `
-      <h5>${edu.institution}</h5>
-      <h6>${edu.degree}</h6>
-      <h6><small>${edu.period}</small></h6>
-      <h6>Grade: <small>${edu.grade}</small></h6>
-      <p style="text-indent: 2em;">${edu.description}</p>
+    const highlightHTML = item.highlight ? `
+      <div class="experience-block experience-highlight">
+        <span class="experience-label">${item.highlightLabel || 'Outcome'}</span>
+        <p>${item.highlight}</p>
+      </div>
+    ` : '';
+
+    card.innerHTML = `
+      <h4 class="experience-title">${item.title}</h4>
+      <div class="experience-block">
+        <span class="experience-label">Problem</span>
+        <p>${item.problem}</p>
+      </div>
+      <div class="experience-block">
+        <span class="experience-label">Solution</span>
+        <p>${item.solution}</p>
+      </div>
+      ${highlightHTML}
     `;
 
-    eduBox.innerHTML = eduHTML;
-    eduSection.appendChild(eduBox);
+    grid.appendChild(card);
   });
 
-  console.log('✅ Education section populated');
+  console.log('✅ Experience section populated');
 }
 
 // ============================================================
@@ -356,17 +409,19 @@ function populateSocialLinks() {
 
   let socialHTML = '';
 
+  // Icon colors live in components.css (.social-email/-whatsapp/-linkedin/
+  // -instagram) rather than inline styles, so the palette stays in one place.
   if (CONFIG.social.email) {
     socialHTML += `
-      <a href="mailto:${CONFIG.social.email}" class="rounded-pill dribble" aria-label="Email">
-        <i class="fa-regular fa-envelope fa-lg" style="color: #e97f1c;"></i>
+      <a href="mailto:${CONFIG.social.email}" class="rounded-pill social-email" aria-label="Email">
+        <i class="bi bi-envelope"></i>
       </a>
     `;
   }
 
   if (CONFIG.social.whatsapp) {
     socialHTML += `
-      <a href="https://wa.me/${CONFIG.social.whatsapp}" class="rounded-pill whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <a href="https://wa.me/${CONFIG.social.whatsapp}" class="rounded-pill social-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
         <i class="bi bi-whatsapp"></i>
       </a>
     `;
@@ -374,16 +429,16 @@ function populateSocialLinks() {
 
   if (CONFIG.social.linkedin) {
     socialHTML += `
-      <a href="${CONFIG.social.linkedin}" class="rounded-pill behance" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <i class="fa-brands fa-linkedin fa-lg" style="color: #74C0FC;"></i>
+      <a href="${CONFIG.social.linkedin}" class="rounded-pill social-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <i class="bi bi-linkedin"></i>
       </a>
     `;
   }
 
   if (CONFIG.social.instagram) {
     socialHTML += `
-      <a href="${CONFIG.social.instagram}" class="rounded-pill dribble" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <i class="fa-brands fa-instagram fa-lg" style="color: #962fbf;"></i>
+      <a href="${CONFIG.social.instagram}" class="rounded-pill social-instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <i class="bi bi-instagram"></i>
       </a>
     `;
   }
@@ -403,9 +458,15 @@ function populateAllContent() {
   populateHomeSection();
   populateSkillsSection();
   populateProjectsSection();
-  populateEducationSection();
+  populateExperienceSection();
   populateFormSection();
   populateFooter();
+
+  if (typeof window.refreshScrollReveal === 'function') {
+    window.refreshScrollReveal();
+  }
+
+  document.body.classList.add('content-ready');
 
   console.log('✅ All content populated successfully!');
   console.log('Total config loaded:', CONFIG);

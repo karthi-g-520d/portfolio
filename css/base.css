@@ -1,0 +1,171 @@
+/* ============================================================
+   BASE: design tokens, reset, typography, global states
+   ============================================================ */
+
+:root {
+    /* Colors (overridden at runtime from config.json, these are static fallbacks
+       so the page still looks correct if config.json can't be loaded). One
+       indigo/slate family drives every section; secondary/accent are muted
+       rather than vibrant so they read as professional highlights. */
+    --color-primary: #3f396d;
+    --color-secondary: #c98a3e;
+    --color-accent: #5b4b93;
+    --color-dark: #211e39;
+    --color-surfaceDark: #332d5c;
+    --color-cardDark: #453e7a;
+    --color-white: #fff;
+    --color-darkGray: #333;
+    --color-mediumGray: #666;
+    --color-lightGray: #6c757d;
+    --color-placeholderGray: #a9a9a9;
+    --color-borderGray: #504A6F;
+    --color-lightBg: #f4f3fa;
+    --color-lightBg2: #ffffff;
+    --color-cardLight: #eeecf6;
+    --color-skillBorder: rgba(255, 255, 255, 0.18);
+    --color-errorRed: #c1445e;
+
+    /* Motion tokens (overridden at runtime from config.json's `animations` block) */
+    --duration-fast: 0.2s;
+    --duration-normal: 0.3s;
+    --duration-slow: 1s;
+    --easing: ease-in-out;
+
+    /* ------------------------------------------------------------
+       Glass surface tokens — LIGHT mode defaults.
+       Components reference these semantically (var(--glass-bg) etc.)
+       rather than hardcoding colors, so a section can flip the whole
+       treatment to dark by re-declaring just these few properties.
+       See the dark-section overrides in layout.css.
+       ------------------------------------------------------------ */
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-bg-strong: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.85);
+    --glass-edge: rgba(63, 57, 109, 0.12);
+    --glass-shadow: 0 8px 32px rgba(63, 57, 109, 0.13);
+    --glass-shadow-hover: 0 18px 44px rgba(63, 57, 109, 0.2);
+    --glass-blur: 16px;
+    --glass-sheen: rgba(255, 255, 255, 0.55);
+    --glass-text: var(--color-primary);
+    --glass-text-muted: #5b5675;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Appling google font over the website  */
+body {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--easing);
+}
+
+body.content-ready {
+    opacity: 1;
+}
+
+/* Enable smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Body keyboard navigation mode for focus styles */
+body.keyboard-nav *:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   GLASS SURFACES
+   The frosted panels on the page. Each component declares its own
+   background/blur in components.css (so it can tune radius, padding
+   and borders), but they are listed together here so the fallback
+   and reduced-transparency rules below can reach all of them.
+   ============================================================ */
+
+/* Fallback: without backdrop-filter the fill is just flat translucency,
+   so raise opacity to keep text readable rather than letting it sit on
+   whatever happens to be behind it. Overriding the tokens is enough —
+   every component reads its fill from them. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --glass-bg: rgba(255, 255, 255, 0.93);
+        --glass-bg-strong: rgba(255, 255, 255, 0.97);
+    }
+
+    .skills,
+    #experience,
+    footer {
+        --glass-bg: rgba(38, 33, 66, 0.92);
+        --glass-bg-strong: rgba(46, 40, 78, 0.96);
+    }
+}
+
+/* Users who ask for reduced transparency get the same opaque treatment,
+   plus the blur is switched off entirely. */
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --glass-bg: rgba(255, 255, 255, 0.95);
+        --glass-bg-strong: rgba(255, 255, 255, 0.98);
+    }
+
+    .skills,
+    #experience,
+    footer {
+        --glass-bg: rgba(38, 33, 66, 0.95);
+        --glass-bg-strong: rgba(46, 40, 78, 0.98);
+    }
+
+    #navbar-top,
+    .skill-box,
+    .post .card,
+    .experience-card,
+    .link,
+    .contact-inputs,
+    .social-links a,
+    .popup .overlay,
+    .popup .content {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    /* Aurora exists only to give the blur something to refract; with the
+       blur gone it is just visual noise behind text. */
+    .home::before,
+    .skills::before,
+    .portfolio::before,
+    #experience::before,
+    #contact::before,
+    footer::before {
+        display: none;
+    }
+}
+
+/* Inline error banner shown when config.json fails to load */
+.config-error-banner {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2000;
+    padding: 12px 20px;
+    background: var(--color-errorRed, #c1445e);
+    color: #fff;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.config-error-banner.active {
+    display: block;
+}
