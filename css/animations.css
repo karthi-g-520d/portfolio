@@ -1,0 +1,195 @@
+/* ============================================================
+   ANIMATIONS: keyframes + scroll-reveal system
+   ============================================================ */
+
+/* Hero image float */
+.home img {
+    animation: floatimg 4s ease-in-out infinite;
+}
+
+@keyframes floatimg {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-24px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Back-to-top button pulse */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(201, 138, 62, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(201, 138, 62, 0);
+    }
+}
+
+/* ============================================================
+   Scroll reveal — driven by js/animations.js (IntersectionObserver).
+   Elements start hidden/offset and animate to their resting state
+   once they enter the viewport, or instantly if the element is
+   flagged .is-visible before the observer attaches (e.g. above the
+   fold on first paint).
+   ============================================================ */
+/* NOTE: deliberately no `will-change` here. `will-change: opacity` promotes the
+   element to a *backdrop root*, which would stop any nested .glass panel from
+   sampling the section's aurora behind it — the frosted panels would blur an
+   empty transparent layer and render flat. The opacity/transform transition is
+   already compositor-friendly without the hint. */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity var(--duration-slow) var(--easing),
+                transform var(--duration-slow) var(--easing);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+[data-reveal="left"] {
+    transform: translateX(-40px);
+}
+
+[data-reveal="right"] {
+    transform: translateX(40px);
+}
+
+[data-reveal="zoom"] {
+    transform: scale(0.92);
+}
+
+[data-reveal="left"].is-visible,
+[data-reveal="right"].is-visible,
+[data-reveal="zoom"].is-visible {
+    transform: none;
+}
+
+/* ============================================================
+   Aurora drift — the "liquid" in liquid glass. The blob layers
+   translate/scale very slowly so the refraction behind each panel
+   shifts over time. Only transform/opacity animate, so this stays
+   on the compositor. Sections clip the overflow (see layout.css)
+   so the drifting layer can't trigger a scrollbar.
+   ============================================================ */
+@keyframes aurora-drift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.85;
+    }
+    50% {
+        transform: translate3d(2.5%, -2%, 0) scale(1.06);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(-2%, 2.5%, 0) scale(1.03);
+        opacity: 0.9;
+    }
+}
+
+/* ============================================================
+   Glass hover — a lift plus a specular sheen sweeping the surface.
+   The sheen is a pseudo-element gradient so it costs no extra blur.
+   ============================================================ */
+.glass-hover,
+.skill-box,
+.post .card,
+.experience-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--duration-normal) var(--easing),
+                box-shadow var(--duration-normal) var(--easing),
+                border-color var(--duration-normal) var(--easing);
+}
+
+.glass-hover::after,
+.skill-box::after,
+.post .card::after,
+.experience-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        var(--glass-sheen) 50%,
+        transparent 70%
+    );
+    transform: translateX(-60%);
+    transition: opacity var(--duration-normal) var(--easing),
+                transform 0.7s var(--easing);
+}
+
+.glass-hover:hover,
+.skill-box:hover,
+.post .card:hover,
+.experience-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--glass-shadow-hover), 0 0 0 1px var(--glass-edge);
+    border-color: var(--glass-sheen);
+}
+
+.glass-hover:hover::after,
+.skill-box:hover::after,
+.post .card:hover::after,
+.experience-card:hover::after {
+    opacity: 1;
+    transform: translateX(60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .home img {
+        animation: none;
+    }
+
+    #btn-back-to-top {
+        animation: none;
+    }
+
+    /* Freeze the aurora and drop the hover sheen sweep. */
+    .home::before,
+    .skills::before,
+    .portfolio::before,
+    #experience::before,
+    #contact::before,
+    footer::before {
+        animation: none;
+    }
+
+    .glass-hover,
+    .skill-box,
+    .post .card,
+    .experience-card {
+        transition: none;
+    }
+
+    .glass-hover::after,
+    .skill-box::after,
+    .post .card::after,
+    .experience-card::after {
+        display: none;
+    }
+
+    .glass-hover:hover,
+    .skill-box:hover,
+    .post .card:hover,
+    .experience-card:hover {
+        transform: none;
+    }
+}

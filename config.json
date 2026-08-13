@@ -1,0 +1,250 @@
+{
+  "site": {
+    "title": "Karthi_G - Portfolio",
+    "name": "Karthi G",
+    "profession": "Software Engineer",
+    "description": "I'm a software engineer with around 1 years and 6 months of experience in the IT industry, evolving from UI developer to full stack, with a focus on backend systems. I take ownership of features end-to-end, starting from understanding the business problem, analyzing existing systems, tracing data flows, and documenting solutions before implementing scalable code. I enjoy solving root problems, not surface symptoms, and building features that make systems easier to understand, maintain, and scale. My work blends careful system analysis, collaborative design, and practical implementation, with a steady focus on long-term value.",
+    "copyright": "Copyright 2026 Portfolio | All Rights Reserved"
+  },
+  "colors": {
+    "primary": "#3f396d",
+    "secondary": "#c98a3e",
+    "accent": "#5b4b93",
+    "dark": "#211e39",
+    "surfaceDark": "#332d5c",
+    "cardDark": "#453e7a",
+    "white": "#fff",
+    "darkGray": "#333",
+    "mediumGray": "#666",
+    "lightGray": "#6c757d",
+    "placeholderGray": "#a9a9a9",
+    "borderGray": "#504A6F",
+    "lightBg": "#f4f3fa",
+    "lightBg2": "#ffffff",
+    "cardLight": "#eeecf6",
+    "skillBorder": "rgba(255,255,255,0.18)",
+    "instagramPurple": "#962fbf",
+    "linkedinBlue": "#74C0FC",
+    "whatsappGreen": "#25D366",
+    "errorRed": "#c1445e"
+  },
+  "glass": {
+    "blur": "16px",
+    "bg": "rgba(255, 255, 255, 0.55)",
+    "bgStrong": "rgba(255, 255, 255, 0.72)",
+    "border": "rgba(255, 255, 255, 0.85)",
+    "edge": "rgba(63, 57, 109, 0.12)",
+    "sheen": "rgba(255, 255, 255, 0.55)",
+    "textMuted": "#5b5675",
+    "darkBlur": "18px",
+    "darkBg": "rgba(255, 255, 255, 0.07)",
+    "darkBgStrong": "rgba(255, 255, 255, 0.13)",
+    "darkBorder": "rgba(255, 255, 255, 0.16)",
+    "darkEdge": "rgba(0, 0, 0, 0.25)",
+    "darkSheen": "rgba(255, 255, 255, 0.16)",
+    "darkText": "#f3f2f9",
+    "darkTextMuted": "rgba(243, 242, 249, 0.72)"
+  },
+  "fonts": {
+    "family": "Josefin Sans",
+    "fallback": "sans-serif",
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "spacing": {
+    "xs": "10px",
+    "sm": "15px",
+    "md": "20px",
+    "lg": "30px",
+    "xl": "40px",
+    "xxl": "50px"
+  },
+  "animations": {
+    "duration": {
+      "fast": "0.2s",
+      "normal": "0.3s",
+      "slow": "1s"
+    },
+    "easing": "ease-in-out",
+    "hover": {
+      "translateY": "-20px",
+      "duration": "1s"
+    },
+    "float": {
+      "duration": "4s",
+      "translateX": "-24px"
+    }
+  },
+  "breakpoints": {
+    "mobile": "600px",
+    "tablet": "768px",
+    "desktop": "992px",
+    "large": "1200px"
+  },
+  "sizing": {
+    "navbar": {
+      "fontSize": "1.1rem",
+      "brandSize": "2rem"
+    },
+    "home": {
+      "h2FontSize": "3rem",
+      "h2LineHeight": "4rem",
+      "highlightFontSize": "4rem",
+      "pFontSize": "1.2rem"
+    },
+    "skill": {
+      "boxWidth": "30%",
+      "skillSize": "90px",
+      "imageSize": "40px",
+      "borderRadius": "10px"
+    },
+    "popup": {
+      "width": "400px",
+      "mobileWidth": "90vw",
+      "maxWidth": "500px",
+      "mobileMaxWidth": "95vw",
+      "maxHeight": "85vh",
+      "borderRadius": "10px",
+      "padding": "20px",
+      "mobilePadding": "15px",
+      "imageWidth": "300px",
+      "closeButtonSize": "30px",
+      "mobileCloseButtonSize": "40px"
+    },
+    "contact": {
+      "formWidth": "400px",
+      "inputHeight": "50px",
+      "textareaHeight": "140px",
+      "buttonPadding": "15px 30px",
+      "borderRadius": "50px",
+      "modalBorderRadius": "20px"
+    }
+  },
+  "forms": {
+    "web3formsKey": "6ad9db65-655c-4031-8eba-a316b488d64b",
+    "placeholders": {
+      "name": "Your Name",
+      "email": "Your Email",
+      "message": "Your Message"
+    },
+    "submitText": "Submit",
+    "submitSpinnerText": "Submitting..."
+  },
+  "social": {
+    "email": "karthiknight30@gmail.com",
+    "whatsapp": "8807884016",
+    "linkedin": "https://www.linkedin.com/in/karthi-g-520d/",
+    "instagram": "https://www.instagram.com/knight.karthi?utm_source=qr/",
+    "github": "https://github.com/karthi-g-520d",
+    "resume": "https://drive.google.com/drive/folders/10jF4C6K8mz8Vny5x93wy5SfqKnTDFP-q?usp=sharing"
+  },
+  "projects": [
+    {
+      "id": 1,
+      "title": "Ecommerce Web page",
+      "category": "webapp",
+      "image": "images/ecommerce.png",
+      "tags": ["HTML&CSS", "JavaScript", "Web App"],
+      "description": "This e-commerce website was built using HTML, CSS, and JavaScript to create an interactive and user-friendly shopping experience.",
+      "features": [
+        "Responsive Design: Ensures compatibility across devices (desktop, tablet, and mobile).",
+        "Dynamic Content: JavaScript enables interactive elements like button clicks, popups, or cart management.",
+        "Modern Styling: CSS adds visual appeal through layouts, hover effects, and smooth animations."
+      ],
+      "links": {
+        "live": "https://karthi-g-520d.github.io/Ecommerce/",
+        "source": "https://github.com/karthi-g-520d/Ecommerce"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Student Form",
+      "category": "website",
+      "image": "images/studentform.png",
+      "tags": ["HTML&CSS", "JavaScript", "Website"],
+      "description": "This web form was built using HTML, CSS, and JavaScript to create a data sheet for students.",
+      "features": [
+        "Responsive Design: Ensures compatibility across devices (desktop, tablet, and mobile).",
+        "Flexibility: The data can be add and remove easily."
+      ],
+      "links": {
+        "live": "https://karthi-g-520d.github.io/student-data-form/",
+        "source": "https://github.com/karthi-g-520d/student-data-form/"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Dice roller",
+      "category": "game",
+      "image": "images/dice.png",
+      "tags": ["HTML&CSS", "JavaScript", "Game"],
+      "description": "You can generate 'n' number of dice easily.",
+      "features": [
+        "Quicker: The generation of dice are quicker and have rolling effect.",
+        "Sum: Sum of dice values are shown at the bottom of the page."
+      ],
+      "links": {
+        "live": "https://karthi-g-520d.github.io/Dice-Roller/",
+        "source": "https://github.com/karthi-g-520d/Dice-Roller"
+      }
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "title": "End-to-End Execution Lineage & Correlation Tracing (Discovery → Resolution)",
+      "problem": "The frontend sent a correlation ID with every request, but there was no way to actually confirm a request could be traced through the backend — and when runs failed, engineers had to manually piece together scattered logs to figure out what happened.",
+      "solution": "First, systematically mapped every backend entry point (HTTP, queue, timer, database triggers) to see how execution context flows through the system — and found the correlation ID was being silently dropped at a backend boundary, meaning true end-to-end tracing didn't exist. Followed this up by analyzing real execution logs from a production run to reconstruct the full pipeline (report generation → delivery), diagnosing a race condition causing retries, and building a lineage view that visualizes the entire run as a traceable flow.",
+      "highlightLabel": "Architectural contribution",
+      "highlight": "Defined how execution context should be created and passed across service boundaries, and designed the rules for turning raw, unstructured logs into a coherent process graph — the foundation for a standardized lifecycle logging framework."
+    },
+    {
+      "id": 2,
+      "title": "Reusable Card Component Consolidation",
+      "problem": "The UI had four different, duplicated versions of \"card\" components built separately over time, making the app harder to maintain and inconsistent to update.",
+      "solution": "Audited all card usage across the app, then designed a single shared, flexible component that could support all four use cases through configuration instead of duplication.",
+      "highlightLabel": "Outcome",
+      "highlight": "Migrated 20+ existing usages with zero visual or behavioral changes for users."
+    },
+    {
+      "id": 3,
+      "title": "Embeddable Interactive Reports (Project 360)",
+      "problem": "A rich, interactive reporting experience existed but was tightly locked to its own page — it couldn't be reused elsewhere in the product, including a new dashboard that needed it.",
+      "solution": "Re-architected the experience to be embeddable rather than route-dependent, so it could be dropped into a new context without rebuilding it.",
+      "highlightLabel": "Outcome",
+      "highlight": "Delivered as a new tab inside the Project 360 dashboard, fully tested (190 tests passing)."
+    },
+    {
+      "id": 4,
+      "title": "Process Lifecycle Timeline (Lineage View)",
+      "problem": "For any document going through the system, there was no way to see its full journey — what stages it passed through, what stage it's in now, and how long each step took.",
+      "solution": "Built a lineage screen that visualizes a document's entire lifecycle as a sequential timeline, converting raw backend logs into a human-readable process story anyone could check — not just someone who could read logs."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Core",
+      "items": [
+                { "name": "React", "image": "images/skills/s9.png" },
+        { "name": "Python", "image": "images/skills/s4.png" },
+        { "name": "Git Hub", "image": "images/skills/s6.png" },
+        { "name": "SAP", "image": "images/skills/s8.png" },
+        { "name": "My SQL", "image": "images/skills/s5.png" },
+        { "name": "Funct App", "image": "images/skills/s10.png" },
+        { "name": "Cosmos DB", "image": "images/skills/s11.png" }
+      ]
+    }
+  ],
+  "scrollspy": {
+    "offset": 150
+  },
+  "accessibility": {
+    "focusOutlineWidth": "2px",
+    "focusOutlineOffset": "2px"
+  }
+}
